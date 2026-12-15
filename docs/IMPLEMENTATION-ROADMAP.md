@@ -85,3 +85,45 @@ Documentation-only improvements may proceed. Production, credentials, customer/e
 | Date | Result |
 |---|---|
 | 2026-12-14 | Standard roadmap baseline created; project-specific state remains NOT ASSESSED pending evidence-based review |
+
+## Project-specific assessment — 2026-12-15
+
+### Scope and architecture
+Static public portfolio website. README describes HTML/assets, local preview, GitHub Pages publishing, fast-forward updates and rollback. `index.html` is the entry point; local CSS/JS/assets and Google Fonts are used. The inspected contact section is a mailto link. No server/API was identified in the inspected entry point. PRD and ADRs were not found at checked paths; README is the current product brief. Actual Pages source, DNS, HTTPS enforcement, deployment environment and branch protection remain NOT ASSESSED.
+
+### Evidence reviewed
+- `README.md`: purpose, architecture, preview, update/rollback and maintenance priorities.
+- `index.html`: page structure, local assets, external Google Fonts, mailto contact.
+- `CHANGELOG.md`: releases 0.1.0–0.1.2 and unreleased 404 correction.
+- `.github/workflows/site-check.yml`: push/PR/manual triggers; `contents: read`; actions pinned to full SHAs; HTML parsing, local-reference, internal-link and duplicate-ID checks.
+- `assets/js/custom.js`: legacy jQuery behavior and generic form handler posting to a configured `data-php-path`; no active PHP endpoint was established in inspected `index.html`.
+
+### Findings
+| ID | Severity / confidence | Evidence and impact | Remediation and verification | Status / residual risk |
+|---|---|---|---|---|
+| SITE-QA-001 | Low / High | `.github/workflows/site-check.yml` uses permissive Python `HTMLParser` and regex extraction of `src`/`href`; it excludes `documentation/` from local-link checks. Some malformed markup/references may escape validation. | Add standards-based HTML validation and documentation link checking; test malformed markup, broken nested links, fragments and query strings. | OPEN. Existing checks still catch useful failures; no exploitability claim. |
+| SITE-GOV-001 | Low / High | No separate PRD or ADR file found at checked paths; README serves as brief/architecture summary. | Maintain requirement-to-page-section/test traceability here; add PRD/ADRs only if scope or decisions justify them. | OPEN. Traceability and decision history remain limited. |
+| SITE-OPS-001 | NOT ASSESSED | Pages settings, DNS, HTTPS, branch protection and live publication not inspected. | Verify Pages source, HTTPS, custom domain, deployment protection and rollback rehearsal. | NOT ASSESSED; deployment risk unknown. |
+| SITE-SUPPLY-001 | NOT ASSESSED | Vendored jQuery 3.3.1 and Bootstrap assets observed; full asset inventory, exact versions/licenses and vulnerability status not established. | Inventory assets/licenses; run SCA, secret and static asset scans; regression-test any upgrades. | NOT ASSESSED; no vulnerability inferred from filenames. |
+
+### Standards applicability
+- NIST SP 800-218 SSDF 1.1: proportionate source review, change control, release integrity and vulnerability response.
+- OWASP ASVS 5.0: server/API verification is not applicable to the inspected static surface; reassess if authentication, forms, APIs or dynamic processing are added. Browser-facing HTML/accessibility/dependency checks remain relevant.
+- OWASP Top 10/Cheat Sheets: apply relevant client-side controls if dynamic inputs/backend integrations are introduced.
+- CWE: do not assign an exploitable weakness class without demonstrated vulnerability; SITE-QA-001 is a validation-coverage gap.
+- SLSA/OpenSSF: preserve least-privilege CI and immutable action references; consider SBOM/provenance if a build artifact pipeline is introduced.
+- CIS: no managed OS/container runtime found in inspected deployment source; Pages hosting controls remain NOT ASSESSED.
+- Privacy: avoid adding analytics/tracking/third-party embeds without purpose and disclosure review.
+
+### Phases and release gates
+| Phase | Owner | Dependencies | Acceptance criteria | Status |
+|---|---|---|---|---|
+| P0 Hosting/requirements baseline | Unassigned | Repository settings access | Document Pages source, domain, HTTPS and requirements traceability | IN PROGRESS |
+| P1 Validation | Unassigned | Select HTML/link validators | Positive and negative HTML/site/docs link tests pass | PLANNED |
+| P2 Asset assurance | Unassigned | Asset inventory | Versions, licenses, scan evidence and upgrade decisions recorded | NOT ASSESSED |
+| P3 Operations | Unassigned | Pages settings access | Protected publishing, reproducible preview and rollback evidence | NOT ASSESSED |
+
+**Release gate:** do not claim deployment assurance until Pages settings, HTTPS, validation and rollback are evidenced. Preserve static architecture absent a documented requirement. Owners are unassigned, not inferred.
+
+### Review boundary
+No tests/build/browser/accessibility audit, dependency/license/secret scan, external link crawl or live deployment check was run. Root directory listing returned 404 through one retrieval route; targeted files above were retrieved. `SECURITY.md`, `ROADMAP.md`, `_config.yml` and root `.gitignore` were not found at checked paths; equivalent material elsewhere is not ruled out. No production/site source changes were made.
