@@ -1,12 +1,3 @@
-(function(){
-    "use strict";
-    var hero = document.getElementsByClassName("ts-full-screen");
-    if (hero.length) hero[0].style.height = window.innerHeight + "px";
-
-    var contactLink = document.querySelector('#about-me a[href="#contact"]');
-    if (contactLink) contactLink.href = "#form-contact";
-})();
-
 // Enhance the visible expertise grid with a one-time entrance on intersection.
 (function () {
     "use strict";
