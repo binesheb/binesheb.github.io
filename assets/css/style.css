@@ -2969,3 +2969,8 @@ E. Template Specific Elements
     white-space: normal;
     transition: none;
 }
+
+/* Native anchor navigation also accounts for the fixed header (including without JS). */
+html {
+    scroll-padding-top: var(--section-scroll-offset, 6.5rem);
+}

@@ -107,6 +107,42 @@ function heroHeight(){
     $(".ts-full-screen").height( $(window).height() );
 }
 
+// Keep anchor targets clear of the fixed navigation and its projecting logo.
+function updateAnchorOffset() {
+    var nav = document.querySelector(".navbar.fixed-top");
+    if (!nav) return 0;
+
+    var navBox = nav.getBoundingClientRect();
+    var bottom = navBox.bottom;
+    var toggle = nav.querySelector(".navbar-toggler");
+    var brand = nav.querySelector(".navbar-brand");
+
+    // On mobile, use the collapsed row height even during the menu's closing animation.
+    if (toggle && window.getComputedStyle(toggle).display !== "none") {
+        var toggleStyle = window.getComputedStyle(toggle);
+        var navStyle = window.getComputedStyle(nav);
+        bottom = navBox.top + toggle.getBoundingClientRect().height +
+            (parseFloat(toggleStyle.marginTop) || 0) +
+            (parseFloat(toggleStyle.marginBottom) || 0) +
+            (parseFloat(navStyle.paddingTop) || 0) +
+            (parseFloat(navStyle.paddingBottom) || 0);
+        if (brand) bottom += brand.getBoundingClientRect().height / 2;
+    } else if (brand) {
+        bottom = Math.max(bottom, brand.getBoundingClientRect().bottom);
+    }
+
+    var offset = Math.max(0, Math.ceil(bottom) + 12);
+    document.documentElement.style.setProperty("--section-scroll-offset", offset + "px");
+    return offset;
+}
+
+updateAnchorOffset();
+window.addEventListener("resize", updateAnchorOffset);
+if (typeof window.ResizeObserver === "function") {
+    var nav = document.querySelector(".navbar.fixed-top");
+    if (nav) new window.ResizeObserver(updateAnchorOffset).observe(nav);
+}
+
 // Smooth Scroll
 
 $(".ts-scroll").on("click", function(event) {
@@ -120,22 +156,24 @@ $(".ts-scroll").on("click", function(event) {
         if (target.length) {
             event.preventDefault();
             function focusTarget() {
-                var $target = $(target);
-                $target.focus();
-                if (!$target.is(":focus")) {
-                    $target.attr('tabindex','-1');
-                    $target.focus();
+                var element = target[0];
+                element.focus({ preventScroll: true });
+                if (document.activeElement !== element) {
+                    target.attr('tabindex', '-1');
+                    element.focus({ preventScroll: true });
                 }
             }
+
+            var destination = Math.max(0, target.offset().top - updateAnchorOffset());
 
             var reduceMotion = typeof window.matchMedia === "function" &&
                 window.matchMedia("(prefers-reduced-motion: reduce)").matches;
             var $scroll = $('html, body');
             if (reduceMotion) {
-                $scroll.stop(true, false).scrollTop(target.offset().top);
+                $scroll.stop(true, false).scrollTop(destination);
                 focusTarget();
             } else {
-                $scroll.animate({ scrollTop: target.offset().top }, 1000, focusTarget);
+                $scroll.animate({ scrollTop: destination }, 1000, focusTarget);
             }
         }
     }
