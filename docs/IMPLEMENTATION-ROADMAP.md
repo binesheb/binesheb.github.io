@@ -172,6 +172,8 @@ One change at a time. Propose evidence, requirement, rationale, approach, impact
 
 | CR-022 | SITE-A11Y-008: no skip navigation link | HOLD, 2026-12-23 | HOLD—NOT IMPLEMENTED | Proposed keyboard-focus-only skip link to existing main content with visible focus and keyboard activation; revisit after other changes. |
 
+| CR-023 | SITE-A11Y-009: rotating professional titles exposed as a second top-level heading | APPROVED, 2026-12-23 | FIXED—UNVERIFIED | Retain primary name H1; use non-heading title container with existing typography classes and animation; verify accessibility tree, computed styles, title rotation, CI and live delivery. |
+
 **Hold queue:** CR-013 — hero photograph JavaScript dependency; CR-022 — skip to main content; review after remaining changes.
 
 CR-001 implementation: scoped CSS in `assets/css/style.css` only; always-visible underlined labels, minimum 24px target height, visible focus, no decorative clipping or hover-dependent transforms. Dependencies: existing portfolio markup and dark section. Residual risk: physical touch-device and cross-browser coverage pending. Verification reviewer: pending. Rollback: revert this change commit. Local Chromium executable was missing its underlying binary, so local browser verification is unavailable; live deployment verification is required.
@@ -260,3 +262,5 @@ CR-021 implementation: add exactly five descriptive aria-label attributes to exi
 CR-021 verification evidence (2026-12-23): commit `2085383`; [site check passed](https://github.com/binesheb/binesheb.github.io/actions/runs/51306165609). Fresh live desktop accessibility tree confirmed all five unique project names and corresponding direct GitHub destinations; visible labels remain unchanged, opacity 1; six navigation links and six expertise headings retained. Scoped accessible-name gate VERIFIED. Physical device and individual screen-reader testing remain pending. Reviewer: ChatGPT.
 
 CR-022 owner decision (2026-12-23): HOLD. No website modification authorized. Revisit after remaining changes; only this roadmap records the decision.
+
+CR-023 implementation: replace only rotating title H1 wrapper with a div using existing Bootstrap h1 and theme ts-h1 typography utility classes; explicit font weight 400 preserves the former heading rule. The div retains original orange inline color and ts-bubble-border class, all six title strings and exact inner markup. Bootstrap .h1 matches H1 line-height/margins; theme .ts-h1 matches H1 responsive sizes and margins. Animation JS selects classes, not h1 elements. Original name H1, subtitle, CSS, JS and all other markup unchanged. Source inverse assertion passed. Desktop baseline from CR-022 review: 56px font, 67.2px line height and weight 400. Verify visual parity and rotation in browser; residual risk: cross-browser, mobile and assistive-technology checks pending. CR-013 and CR-022 remain HOLD. Rollback: revert change commit.
