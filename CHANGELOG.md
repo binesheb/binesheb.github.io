@@ -10,6 +10,7 @@ This project follows [Semantic Versioning](https://semver.org/). For this static
 - Added LetterVault / JCMS to selected projects, highlighting verified application architecture, correspondence workflows, access controls and document-rendering capabilities.
 
 ### Fixed
+- CR-012: show all six expertise cards without JavaScript-dependent scroll entrance animations.
 - CR-011: darken the rotating hero title to improve contrast against the light fallback background.
 - CR-010: constrain the hero subtitle width to reduce overlap with the portrait, and refresh the stylesheet version.
 - CR-009: version the main stylesheet URL to avoid reuse of stale stylesheet cache entries after changes.
