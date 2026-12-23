@@ -10,6 +10,7 @@ This project follows [Semantic Versioning](https://semver.org/). For this static
 - Added LetterVault / JCMS to selected projects, highlighting verified application architecture, correspondence workflows, access controls and document-rendering capabilities.
 
 ### Fixed
+- CR-006: improve the 404 return button contrast to WCAG AA for normal-sized white text.
 - CR-005: disable the JavaScript-dependent full-screen loading overlay without altering the existing scripts or animations.
 - CR-004: retain the existing Capabilities navigation link by removing runtime navbar link deletion.
 - CR-003: preserve the six canonical expertise cards, including titles, descriptions and icons, by removing runtime content rewriting.
