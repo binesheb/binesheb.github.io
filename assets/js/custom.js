@@ -48,19 +48,14 @@ $(document).ready(function($) {
                 setInterval(function(){
                     $this.find(".active").addClass("out");
                     setTimeout(function(){
-                        $this.find(".active").removeClass("active out");
-                        if( $active.next().length ) {
-                            $active.next().addClass("active");
-                            $active = $active.next();
-                        }
-                        else {
-                            $active = $this.find(".ts-title-rotate span:first");
-                            $active.addClass("active");
-                        }
-                        $this.width( $this.find(".active").outerWidth() );
-                        $this.height( $this.find(".active").outerHeight() );
+                        var $next = $active.next().length ? $active.next() : $this.find(".ts-title-rotate span:first");
+                        $active.removeClass("active out");
+                        $this.width($next.outerWidth());
+                        $this.height($next.outerHeight());
+                        $active = $next;
+                        $active.addClass("active");
 
-                    }, 800);
+                    }, 1100);
                 }, 3000);
             }, 500);
 
