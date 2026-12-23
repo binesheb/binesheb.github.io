@@ -180,6 +180,7 @@ One change at a time. Propose evidence, requirement, rationale, approach, impact
 | CR-072 | QA-003: automated accessibility audit | APPROVED, 2026-12-23 | HOLD | Pinned axe-core; desktop, mobile, expanded navigation and 404; zero serious/critical findings; preserve smoke tests; review incomplete results. |
 | CR-073 | Portfolio project metadata and release links | APPROVED, 2026-12-23 | VERIFIED | Nine cards; public repository metadata checked; NOOP upstream attribution; existing design preserved; owner confirmed visual verification. |
 | CR-074 | Education, research and innovation | APPROVED, 2026-12-23 | VERIFIED | Added academic qualifications, research topics and entrepreneurship; no patent grant claim; source checks passed; owner confirmed verification. |
+| CR-075 | Professional experience timeline | APPROVED, 2026-12-23 | FIXED—UNVERIFIED | Four career entries; contractual RailTel relationship explicit; no unconfirmed dates; source checks passed; owner visual and factual verification pending. |
 
 **Hold queue:** CR-013 — hero photograph JavaScript dependency; CR-022 — skip to main content; CR-063 — manual animation pause/resume; CR-065 — section navigation history. Review after remaining changes.
 
