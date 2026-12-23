@@ -1776,6 +1776,7 @@ body.has-loading-screen.loading-done:after {
 }
 
 #ts-hero .ts-background-image {
+    background-image: url('../img/binesh-manali-tea.JPG');
     background-position: top center;
 }
 
@@ -1785,10 +1786,15 @@ body.has-loading-screen.loading-done:after {
     transition: none;
 }
 
-#ts-hero.ts-animate-hero-items .ts-background {
-    opacity: 0;
-    transition: 1s ease;
-    transition-delay: 1.3s;
+@media (prefers-reduced-motion: no-preference) {
+    #ts-hero.ts-animate-hero-items .ts-background {
+        animation: hero-background-enter 1s ease 1.3s both;
+    }
+
+    @keyframes hero-background-enter {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
 }
 
 #ts-hero.ts-animate-hero-items .ts-social-icons {
@@ -1797,10 +1803,6 @@ body.has-loading-screen.loading-done:after {
     transform: translateX(.3125rem) rotate(.002deg);
     transition-delay: 1.2s;
     transition-duration: 1s;
-}
-
-body.loading-done #ts-hero.ts-animate-hero-items .ts-background {
-    opacity: 1;
 }
 
 body.loading-done #ts-hero.ts-animate-hero-items .ts-social-icons {
