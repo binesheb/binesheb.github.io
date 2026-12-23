@@ -166,7 +166,9 @@ One change at a time. Propose evidence, requirement, rationale, approach, impact
 
 | CR-019 | SITE-CNT-005: NavIC / GPS Bridge card lacks project repository link | APPROVED, 2026-12-23 | FIXED—UNVERIFIED | Add one existing-style project link to verified public repo; verify visibility, keyboard focus, target, other cards, CI and live delivery. |
 
-| CR-020 | SITE-CNT-006: Parking Management card lacks project repository link | APPROVED, 2026-12-23 | FIXED—UNVERIFIED | Add one existing-style link to verified public repo; verify visibility, keyboard focus, unchanged design, CI and live delivery. |
+| CR-020 | SITE-CNT-006: Parking Management card lacks project repository link | APPROVED, 2026-12-23 | VERIFIED | Add one existing-style link to verified public repo; verify visibility, keyboard focus, unchanged design, CI and live delivery. |
+
+| CR-021 | SITE-A11Y-007: repetitive project link accessible names | APPROVED, 2026-12-23 | FIXED—UNVERIFIED | Five unique aria-labels include original visible text; preserve destinations, styling and keyboard focus; verify accessibility tree, CI and live delivery. |
 
 **Hold queue:** CR-013 — hero photograph JavaScript dependency; review after remaining changes.
 
@@ -248,3 +250,7 @@ CR-018 follow-up verification (2026-12-23): fresh desktop homepage at revision b
 CR-019 verification evidence (2026-12-23): commit `bf7a85e`; [site check passed](https://github.com/binesheb/binesheb.github.io/actions/runs/51304854606). Fresh desktop homepage showed direct NavIC URL, visible label at opacity 1, target _blank, rel noopener, and keyboard Tab focus with solid 2px outline; four project links, six nav links and six expertise cards retained. Physical touch/cross-browser checks pending; separate Pages workflow result unavailable. Reviewer: ChatGPT.
 
 CR-020 implementation: append a single existing-style View project link to the Parking Management card, targeting public non-archived `binesheb/parking-management`. Project README confirms an Android ANPR development baseline; no production release is claimed. Exact source addition only; all other wording, links, CSS and JavaScript retained. CR-013 remains HOLD. Residual risk: repository renames/access changes; mobile and cross-browser tests pending. Rollback: revert this change commit.
+
+CR-020 verification evidence (2026-12-23): commit `7b84811`; [site check passed](https://github.com/binesheb/binesheb.github.io/actions/runs/51305476152). Fresh desktop homepage confirmed five portfolio links, Parking Management direct URL, visible label opacity 1, target _blank and rel noopener; Tab from LetterVault focused Parking Management with solid 3px outline. Scoped link correction VERIFIED; physical touch/cross-browser coverage remains pending. Reviewer: ChatGPT.
+
+CR-021 implementation: add exactly five descriptive aria-label attributes to existing project links; each starts with the corresponding visible text and adds the project name. All hrefs, targets, rel, classes, visible text, CSS, JavaScript and non-project markup are unchanged. Exact inverse source assertion passed. No changes to CR-013 HOLD. Residual risk: real assistive-technology/device coverage beyond browser accessibility tree remains pending; keep labels aligned when project names change. Rollback: revert this change commit.
