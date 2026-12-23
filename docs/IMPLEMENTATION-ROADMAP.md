@@ -162,9 +162,11 @@ One change at a time. Propose evidence, requirement, rationale, approach, impact
 
 | CR-017 | SITE-UX-003 / SITE-SEO-003: homepage lacks explicit favicon declaration | APPROVED, 2026-12-23 | FIXED—UNVERIFIED | One icon link references existing 128×128 PNG; validate live URL and declaration, unchanged artwork and CI. |
 
-| CR-018 | SITE-CNT-004: BINESH OS project button links to general profile instead of its repository | APPROVED, 2026-12-23 | FIXED—UNVERIFIED | Change only href to verified public binesheb/binesh-os; verify unchanged UI and other links, CI and live destination. |
+| CR-018 | SITE-CNT-004: BINESH OS project button links to general profile instead of its repository | APPROVED, 2026-12-23 | VERIFIED | Change only href to verified public binesheb/binesh-os; verify unchanged UI and other links, CI and live destination. |
 
 | CR-019 | SITE-CNT-005: NavIC / GPS Bridge card lacks project repository link | APPROVED, 2026-12-23 | FIXED—UNVERIFIED | Add one existing-style project link to verified public repo; verify visibility, keyboard focus, target, other cards, CI and live delivery. |
+
+| CR-020 | SITE-CNT-006: Parking Management card lacks project repository link | APPROVED, 2026-12-23 | FIXED—UNVERIFIED | Add one existing-style link to verified public repo; verify visibility, keyboard focus, unchanged design, CI and live delivery. |
 
 **Hold queue:** CR-013 — hero photograph JavaScript dependency; review after remaining changes.
 
@@ -239,3 +241,10 @@ CR-018 implementation: change only the BINESH OS project button href from `https
 CR-018 verification evidence (2026-12-23): commit `6520fd6`; [site check passed](https://github.com/binesheb/binesheb.github.io/actions/runs/51303995784). Source exact one-href change and public destination verified; live root and fresh revision still served the previous href after refreshes. No custom script mutates portfolio links. Retain FIXED—UNVERIFIED until live correction appears. Reviewer: ChatGPT.
 
 CR-019 implementation: append one existing project-link component after the NavIC / GPS Bridge description, target `https://github.com/binesheb/navic-gps-bridge`, with target _blank, rel noopener and existing ts-link-arrow-effect styling. GitHub API confirmed repository public and non-archived; README confirms corresponding ESP32-S3 GNSS bridge. No wording, other links, CSS or script modifications. CR-013 remains HOLD. Residual risk: future repository moves and physical mobile/keyboard browser verification; recheck CR-018 on live deployment. Rollback: revert this change commit.
+
+
+CR-018 follow-up verification (2026-12-23): fresh desktop homepage at revision bf7a85e displayed the corrected direct repository href; CI evidence above passed. Scoped destination correction VERIFIED; physical touch testing pending. Reviewer: ChatGPT.
+
+CR-019 verification evidence (2026-12-23): commit `bf7a85e`; [site check passed](https://github.com/binesheb/binesheb.github.io/actions/runs/51304854606). Fresh desktop homepage showed direct NavIC URL, visible label at opacity 1, target _blank, rel noopener, and keyboard Tab focus with solid 2px outline; four project links, six nav links and six expertise cards retained. Physical touch/cross-browser checks pending; separate Pages workflow result unavailable. Reviewer: ChatGPT.
+
+CR-020 implementation: append a single existing-style View project link to the Parking Management card, targeting public non-archived `binesheb/parking-management`. Project README confirms an Android ANPR development baseline; no production release is claimed. Exact source addition only; all other wording, links, CSS and JavaScript retained. CR-013 remains HOLD. Residual risk: repository renames/access changes; mobile and cross-browser tests pending. Rollback: revert this change commit.

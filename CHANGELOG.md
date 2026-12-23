@@ -7,6 +7,7 @@ This project follows [Semantic Versioning](https://semver.org/). For this static
 ## [Unreleased]
 
 ### Added
+- CR-020: add the public Parking Management repository link to its project card.
 - CR-019: add the public NavIC / GPS Bridge repository link to its project card.
 - CR-017: declare the existing personal logo as the homepage favicon.
 - CR-016: complete Open Graph sharing metadata with the existing hero photograph and image description.
