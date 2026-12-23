@@ -177,7 +177,8 @@ One change at a time. Propose evidence, requirement, rationale, approach, impact
 | CR-024 | SITE-A11Y-010: twenty section subheadings skip H3 | APPROVED, 2026-12-23 | FIXED—UNVERIFIED | Promote the 20 H4 elements to H3; preserve original typography at breakpoints and card hover transitions; verify structure, computed styles, CI and live delivery. |
 | CR-070 | QA-001: automated browser regression coverage | APPROVED, 2026-12-23 | VERIFIED | Chromium smoke tests for desktop/mobile, navigation, rotating titles, reduced motion, disabled JS, missing assets and custom 404; existing Site check job runs before browser tests. Verify passing CI on main; live Pages and physical-device tests remain separate. |
 | CR-071 | QA-002: mobile navigation opening-transition race | APPROVED, 2026-12-23 | VERIFIED | Defer collapse hide until shown.bs.collapse when opening; preserve tests. Site check run 51350666543 passed; owner confirmed manual verification. |
-| CR-072 | QA-003: automated accessibility audit | APPROVED, 2026-12-23 | FIXED—UNVERIFIED | Pinned axe-core; desktop, mobile, expanded navigation and 404; zero serious/critical findings; preserve smoke tests; review incomplete results. |
+| CR-072 | QA-003: automated accessibility audit | APPROVED, 2026-12-23 | HOLD | Pinned axe-core; desktop, mobile, expanded navigation and 404; zero serious/critical findings; preserve smoke tests; review incomplete results. |
+| CR-073 | Portfolio project metadata and release links | APPROVED, 2026-12-23 | FIXED—UNVERIFIED | Nine cards; public repository metadata checked; NOOP upstream attribution; existing design preserved; manual visual verification pending. |
 
 **Hold queue:** CR-013 — hero photograph JavaScript dependency; CR-022 — skip to main content; CR-063 — manual animation pause/resume; CR-065 — section navigation history. Review after remaining changes.
 
