@@ -12,6 +12,13 @@
     p { color: #555; line-height: 1.6; }
     a { display: inline-block; margin-top: 1rem; padding: .75rem 1.25rem; border-radius: .25rem; background: #B94316; color: white; text-decoration: none; }
     a:focus-visible { outline: 3px solid #2A2D37; outline-offset: 3px; }
+    @media (prefers-reduced-motion: no-preference) {
+      main { animation: page-enter .65s ease-out both; }
+      a { transition: transform .2s ease, box-shadow .2s ease; }
+      a:hover, a:focus-visible { transform: translateY(-3px); box-shadow: 0 6px 16px rgba(42,45,55,.18); }
+      a:active { transform: translateY(0); }
+      @keyframes page-enter { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+    }
   </style>
 </head>
 <body>
