@@ -38,7 +38,7 @@ $(document).ready(function($) {
                 clearTimeout(transitionTimer);
                 $titles.removeClass("active out");
                 $active = $titles.first().addClass("active");
-                $this.removeClass("in");
+                $this.removeClass("in hero-rotation-ready");
 
                 if (motion && motion.matches) {
                     $this.css({ width: "", height: "" }).addClass("in");
@@ -49,7 +49,7 @@ $(document).ready(function($) {
                 $this.height($active.outerHeight());
 
                 entranceTimer = setTimeout(function(){
-                    $this.addClass("in");
+                    $this.addClass("hero-rotation-ready in");
                     rotationTimer = setInterval(function(){
                         $active.addClass("out");
                         transitionTimer = setTimeout(function(){

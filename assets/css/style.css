@@ -2953,3 +2953,19 @@ E. Template Specific Elements
         white-space: normal;
     }
 }
+
+/* Progressive enhancement: keep the first title readable until rotation starts. */
+#ts-hero .ts-bubble-border:not(.hero-rotation-ready) .ts-title-rotate {
+    position: static;
+}
+#ts-hero .ts-bubble-border:not(.hero-rotation-ready) .ts-title-rotate span {
+    display: none;
+}
+#ts-hero .ts-bubble-border:not(.hero-rotation-ready) .ts-title-rotate span:first-child {
+    display: inline-block;
+    position: static;
+    opacity: 1;
+    transform: none;
+    white-space: normal;
+    transition: none;
+}
