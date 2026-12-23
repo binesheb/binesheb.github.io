@@ -148,6 +148,8 @@ One change at a time. Propose evidence, requirement, rationale, approach, impact
 
 | CR-010 | SITE-UX-001 (related): hero subtitle crosses dark portrait | APPROVED, 2026-12-23 | FIXED—UNVERIFIED | Scoped 28rem maximum width; version CSS by blob hash; verify desktop wrapping, contrast against image, responsive layout, CI and live delivery. |
 
+| CR-011 | SITE-A11Y-006 (related): rotating professional title insufficient contrast on light hero fallback | APPROVED, 2026-12-23 | FIXED—UNVERIFIED | Only title inline color changes; calculated fallback contrast 2.504:1 to 4.924:1; verify desktop appearance, title rotation, unchanged other elements, CI and live delivery. |
+
 **Hold queue:** Empty.
 
 CR-001 implementation: scoped CSS in `assets/css/style.css` only; always-visible underlined labels, minimum 24px target height, visible focus, no decorative clipping or hover-dependent transforms. Dependencies: existing portfolio markup and dark section. Residual risk: physical touch-device and cross-browser coverage pending. Verification reviewer: pending. Rollback: revert this change commit. Local Chromium executable was missing its underlying binary, so local browser verification is unavailable; live deployment verification is required.
@@ -187,3 +189,7 @@ CR-009 implementation: append `?v=942be69` to the main stylesheet href in `index
 CR-009 verification evidence (2026-12-23): commit `ca77629`; [site check passed](https://github.com/binesheb/binesheb.github.io/actions/runs/51284146552). Live desktop browser loaded versioned CSS, with primary name opacity 1, transform none, transition 0s. Live publication confirmed; separate Pages workflow result not available. CR-009 scoped gate VERIFIED. CR-008 desktop computed style gate passed; disabled/delayed JavaScript tests remain pending. Reviewer: ChatGPT.
 
 CR-010 implementation: add only `#ts-hero h3 { max-width: 28rem; }` to primary stylesheet. Update stylesheet query parameter to `d721aaa71c43` (prefix of exact CSS Git blob hash; avoids circular commit hash dependency). This is a width cap, not a fixed width; copy, font, portrait and rotating titles remain unchanged. Desktop subtitle previously 710px wide at 1363px viewport, visibly overlapping jacket. Residual risk: portrait cropping and mobile layouts may still need separate treatment; verify before marking complete. Rollback: revert this change commit.
+
+CR-010 verification evidence (2026-12-23): commit `efdb7bf`; [site check passed](https://github.com/binesheb/binesheb.github.io/actions/runs/51287509158). Live desktop browser at 1363×936 loaded stylesheet `d721aaa71c43`; subtitle width 448px (previously 710px), right edge 567px (previously 829px), no horizontal overflow, photograph and earlier corrections retained. Separate Pages workflow result unavailable; mobile verification pending, retain FIXED—UNVERIFIED for full acceptance. Reviewer: ChatGPT.
+
+CR-011 implementation: replace only `#F97536` with `#B94316` in the rotating hero title's inline style. Calculated WCAG sRGB contrast against solid `#f4f4f4` fallback increases from 2.504:1 to 4.924:1; large text threshold 3:1. No change to other accents, CSS, scripts, text or animation. Photograph contrast varies with cropping and needs visual checks; no claim of sitewide conformance. Rollback: revert this change commit.
