@@ -182,7 +182,7 @@ One change at a time. Propose evidence, requirement, rationale, approach, impact
 | CR-074 | Education, research and innovation | APPROVED, 2026-12-23 | VERIFIED | Added academic qualifications, research topics and entrepreneurship; no patent grant claim; source checks passed; owner confirmed verification. |
 | CR-075 | Professional experience timeline | APPROVED, 2026-12-23 | VERIFIED | Four career entries; contractual RailTel relationship explicit; no unconfirmed dates; source checks passed; owner confirmed verification. |
 | CR-076 | Grouped navigation | APPROVED, 2026-12-23 | VERIFIED | Five primary links and two Bootstrap split dropdowns; preserve section anchors and mobile collapse; source checks passed; owner confirmed verification. |
-| CR-077 | Portfolio filtering | APPROVED, 2026-12-23 | FIXED—UNVERIFIED | Nine cards retained; categories Software, Engineering, Automation, Infrastructure; progressive enhancement, pressed state and live count; source checks passed; browser interaction pending owner verification. |
+| CR-077 | Portfolio filtering | APPROVED, 2026-12-23 | VERIFIED | Nine cards retained; categories Software, Engineering, Automation, Infrastructure; progressive enhancement, pressed state and live count; source checks passed; owner confirmed verification. |
 
 **Hold queue:** CR-013 — hero photograph JavaScript dependency; CR-022 — skip to main content; CR-063 — manual animation pause/resume; CR-065 — section navigation history. Review after remaining changes.
 
