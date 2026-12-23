@@ -109,7 +109,7 @@ h2, .ts-h2 {
     font-size: 1.5rem;
 }
 
-h3, .ts-h3 {
+h3:where(:not(.ts-h4)), .ts-h3 {
     font-size: 1.25rem;
     margin-bottom: 1.5625rem;
 }
@@ -1581,7 +1581,7 @@ form.ts-labels-inside-input .form-group label.focused,
     padding-bottom: 4rem;
 }
 
-.ts-item:hover .icon, .ts-item:hover h4, .ts-item:hover p {
+.ts-item:hover .icon, .ts-item:hover h4, .ts-item:hover :where(.ts-h4):not(h4), .ts-item:hover p {
     transform: translateY(-0.625rem);
 }
 
@@ -1631,12 +1631,12 @@ form.ts-labels-inside-input .form-group label.focused,
     outline-offset: 3px;
 }
 
-.ts-item .icon, .ts-item h4, .ts-item p {
+.ts-item .icon, .ts-item h4, .ts-item :where(.ts-h4):not(h4), .ts-item p {
     transition: .3s ease;
     transform: translateY(0);
 }
 
-.ts-item h4 {
+.ts-item h4, .ts-item :where(.ts-h4):not(h4) {
     transition-delay: .05s;
 }
 
@@ -2597,7 +2597,7 @@ E. Template Specific Elements
         font-size: 1.625rem;
     }
 
-    h3, .ts-h3 {
+    h3:where(:not(.ts-h4)), .ts-h3 {
         font-size: 1.25rem;
     }
 
@@ -2635,7 +2635,7 @@ E. Template Specific Elements
         font-size: 1.875rem;
     }
 
-    h3, .ts-h3 {
+    h3:where(:not(.ts-h4)), .ts-h3 {
         font-size: 1.375rem;
     }
 
@@ -2673,7 +2673,7 @@ E. Template Specific Elements
         font-size: 2rem;
     }
 
-    h3, .ts-h3 {
+    h3:where(:not(.ts-h4)), .ts-h3 {
         font-size: 1.375rem;
     }
 
@@ -2720,7 +2720,7 @@ E. Template Specific Elements
         font-size: 2.25rem;
     }
 
-    h3, .ts-h3 {
+    h3:where(:not(.ts-h4)), .ts-h3 {
         font-size: 1.875rem;
     }
 
