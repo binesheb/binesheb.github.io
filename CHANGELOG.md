@@ -10,6 +10,7 @@ This project follows [Semantic Versioning](https://semver.org/). For this static
 - Added LetterVault / JCMS to selected projects, highlighting verified application architecture, correspondence workflows, access controls and document-rendering capabilities.
 
 ### Fixed
+- CR-002: preserve canonical About Me text by removing the duplicate JavaScript biography replacement.
 - CR-001: keep existing portfolio project links visible without hover and provide a visible keyboard focus outline.
 - Corrected the 404 page's return link so it remains portable when the site is served from a project or preview path instead of the domain root.
 

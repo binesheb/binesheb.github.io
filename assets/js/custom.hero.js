@@ -36,11 +36,6 @@
         if (icon) icon.alt = expertise[index][0];
     });
 
-    var about = document.querySelector("#about-me .col-md-6:nth-child(2) > p");
-    if (about) {
-        about.innerHTML = "I work at the intersection of systems, technology, design, and people.<br><br>Over the years, I’ve built my foundation through engineering, design, photography, and hands-on technical work. Today, I apply this background to solve real-world problems where clarity, coordination, structure, and practical execution matter.<br><br>I enjoy building things from the ground up—from focused utilities and automation tools to larger systems that connect people, processes, hardware, and software. My goal is simple: make complex things clearer, more reliable, and easier to use.";
-    }
-
     var contactLink = document.querySelector('#about-me a[href="#contact"]');
     if (contactLink) contactLink.href = "#form-contact";
 

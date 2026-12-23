@@ -137,6 +137,12 @@ One change at a time. Propose evidence, requirement, rationale, approach, impact
 |---|---|---|---|---|
 | CR-001 | SITE-UX-002 / SITE-A11Y-001: project links hidden until hover | APPROVED, 2026-12-23 | FIXED—UNVERIFIED | Existing three links visible without hover; keyboard focus, touch activation, unchanged destinations, regression check, successful CI and Pages deployment. |
 
+| CR-002 | SITE-CNT-002: script replaces first About paragraph with overlapping biography | APPROVED, 2026-12-23 | FIXED—UNVERIFIED | Node syntax and simulated DOM regression passed; verify committed and live script, unchanged HTML, CI and Pages deployment; real-browser check pending. |
+
 **Hold queue:** Empty.
 
 CR-001 implementation: scoped CSS in `assets/css/style.css` only; always-visible underlined labels, minimum 24px target height, visible focus, no decorative clipping or hover-dependent transforms. Dependencies: existing portfolio markup and dark section. Residual risk: physical touch-device and cross-browser coverage pending. Verification reviewer: pending. Rollback: revert this change commit. Local Chromium executable was missing its underlying binary, so local browser verification is unavailable; live deployment verification is required.
+
+CR-001 verification evidence (2026-12-23): commit `b3a85b0`; [site check passed](https://github.com/binesheb/binesheb.github.io/actions/runs/51274837811), [Pages deployment passed](https://github.com/binesheb/binesheb.github.io/actions/runs/51274836462). Live HTML and CSS byte-for-byte matched repository files; all three original project URLs retained. Browser keyboard/touch and visual checks remain outstanding; retain FIXED—UNVERIFIED. Reviewer: ChatGPT source/deployment review.
+
+CR-002 implementation: remove only About paragraph rewrite from `assets/js/custom.hero.js`, preserving three canonical paragraphs in `index.html`. Node syntax validation and isolated simulated DOM regression reproduce the old rewrite, demonstrate new script does not mutate the first paragraph, and confirm identical other script behavior (hero, social, expertise, contact, nav). No biography rewrite or unrelated behavior change. Residual risk: full-browser visual regression remains pending. Rollback: revert this change commit.
