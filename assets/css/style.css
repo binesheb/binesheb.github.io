@@ -2903,3 +2903,22 @@ E. Template Specific Elements
         left: 2.5rem;
     }
 }
+
+/* Expertise entrance: content stays visible even if JavaScript is unavailable. */
+@media (prefers-reduced-motion: no-preference) {
+    #my-expertise .ts-item.expertise-enter {
+        animation: expertise-enter .6s ease-out both;
+        animation-delay: var(--expertise-enter-delay, 0ms);
+    }
+
+    @keyframes expertise-enter {
+        from {
+            opacity: .75;
+            transform: translateY(12px);
+        }
+        to {
+            opacity: 1;
+            transform: none;
+        }
+    }
+}
