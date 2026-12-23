@@ -119,18 +119,24 @@ $(".ts-scroll").on("click", function(event) {
         target = target.length ? target : $('[name=' + this.hash.slice(1) + ']');
         if (target.length) {
             event.preventDefault();
-            $('html, body').animate({
-                scrollTop: target.offset().top
-            }, 1000, function() {
+            function focusTarget() {
                 var $target = $(target);
                 $target.focus();
-                if ($target.is(":focus")) {
-                    return false;
-                } else {
+                if (!$target.is(":focus")) {
                     $target.attr('tabindex','-1');
                     $target.focus();
                 }
-            });
+            }
+
+            var reduceMotion = typeof window.matchMedia === "function" &&
+                window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+            var $scroll = $('html, body');
+            if (reduceMotion) {
+                $scroll.stop(true, false).scrollTop(target.offset().top);
+                focusTarget();
+            } else {
+                $scroll.animate({ scrollTop: target.offset().top }, 1000, focusTarget);
+            }
         }
     }
 });
