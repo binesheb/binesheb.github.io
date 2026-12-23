@@ -1,2 +1,3 @@
 User-agent: *
 Allow: /
+Sitemap: https://binesheb.github.io/sitemap.xml
