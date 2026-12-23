@@ -156,7 +156,9 @@ One change at a time. Propose evidence, requirement, rationale, approach, impact
 
 | CR-014 | SITE-UX-002 / SITE-A11Y-003: restore expertise motion without hiding essential content | APPROVED, 2026-12-23 | FIXED—UNVERIFIED | Default visible; 15% intersection, one-time 0–500ms stagger, .6s motion with minimum opacity .75, reduced-motion fallback; verify CI/live and mobile. |
 
-| CR-015 | SITE-SEO-001: no homepage canonical URL declaration | APPROVED, 2026-12-23 | FIXED—UNVERIFIED | Exactly one absolute HTTPS self-referencing canonical in HTML head; verify source, live metadata, CI and retained design. |
+| CR-015 | SITE-SEO-001: no homepage canonical URL declaration | APPROVED, 2026-12-23 | VERIFIED | Exactly one absolute HTTPS self-referencing canonical in HTML head; verify source, live metadata, CI and retained design. |
+
+| CR-016 | SITE-SEO-002: incomplete Open Graph social preview metadata | APPROVED, 2026-12-23 | FIXED—UNVERIFIED | Add og:url, og:image, og:image:alt using existing public JPEG; verify exact tags, image dimensions and URL, CI and live metadata. |
 
 **Hold queue:** CR-013 — hero photograph JavaScript dependency; review after remaining changes.
 
@@ -215,3 +217,7 @@ CR-014 implementation: owner prefers animations as part of UI identity; preserve
 CR-014 verification evidence (2026-12-23): commit `d5902d8`; [site check passed](https://github.com/binesheb/binesheb.github.io/actions/runs/51301665603). Fresh live revision verified versioned CSS and JS, six offscreen cards at opacity 1 with no entrance class, six entrance classes after navigating to expertise, animation duration .6s and computed delays 0–.5s, final opacity 1 and original 3-column grid. Node VM tests verified unobserve, reduced-motion and unsupported API. Real reduced-motion, disabled-JS and mobile tests remain pending; Pages workflow result unavailable. Reviewer: ChatGPT.
 
 CR-015 implementation: add exactly one self-referencing canonical link to the HTML head targeting `https://binesheb.github.io/`. Root homepage is the established public URL; no CNAME or sitemap found at checked paths. Google Search Central recommends a self-referencing canonical (https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls). The annotation is a signal, not a guarantee of indexing or rankings. No edits to visual content, CSS, JavaScript, animations, or other metadata. CR-013 remains HOLD. Residual risk: search engine-selected canonical remains external and may take time to update; Search Console access not established. Rollback: revert this change commit.
+
+CR-015 verification evidence (2026-12-23): commit `904de24`; [site check passed](https://github.com/binesheb/binesheb.github.io/actions/runs/51302350541). Live refreshed homepage revision had exactly one canonical URL, `https://binesheb.github.io/`; unchanged versioned CSS and JS, six navigation links, six expertise cards, three About paragraphs, three project links and original photo path. Search-engine-selected canonical remains outside direct control. Reviewer: ChatGPT; scoped gate VERIFIED.
+
+CR-016 implementation: add only `og:url`, `og:image` and `og:image:alt` metadata adjacent to existing Open Graph tags. Existing hero JPEG inspected from repository base64 bytes: 1989×1168 pixels, 1,019,614 bytes, JPEG, aspect ratio 1.703:1; suitable landscape preview candidate without creating or altering an image. URL matches existing published hero resource. Follow Open Graph specification (https://ogp.me/). No changes to CSS, scripts, visual content, photo, or animation; CR-013 remains HOLD. Residual risk: platform-specific crops, limits, cache and rendering may differ; actual third-party previews are not guaranteed. Rollback: revert this change commit.
