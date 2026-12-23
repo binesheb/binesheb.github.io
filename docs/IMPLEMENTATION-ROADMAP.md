@@ -168,9 +168,11 @@ One change at a time. Propose evidence, requirement, rationale, approach, impact
 
 | CR-020 | SITE-CNT-006: Parking Management card lacks project repository link | APPROVED, 2026-12-23 | VERIFIED | Add one existing-style link to verified public repo; verify visibility, keyboard focus, unchanged design, CI and live delivery. |
 
-| CR-021 | SITE-A11Y-007: repetitive project link accessible names | APPROVED, 2026-12-23 | FIXED—UNVERIFIED | Five unique aria-labels include original visible text; preserve destinations, styling and keyboard focus; verify accessibility tree, CI and live delivery. |
+| CR-021 | SITE-A11Y-007: repetitive project link accessible names | APPROVED, 2026-12-23 | VERIFIED | Five unique aria-labels include original visible text; preserve destinations, styling and keyboard focus; verify accessibility tree, CI and live delivery. |
 
-**Hold queue:** CR-013 — hero photograph JavaScript dependency; review after remaining changes.
+| CR-022 | SITE-A11Y-008: no skip navigation link | HOLD, 2026-12-23 | HOLD—NOT IMPLEMENTED | Proposed keyboard-focus-only skip link to existing main content with visible focus and keyboard activation; revisit after other changes. |
+
+**Hold queue:** CR-013 — hero photograph JavaScript dependency; CR-022 — skip to main content; review after remaining changes.
 
 CR-001 implementation: scoped CSS in `assets/css/style.css` only; always-visible underlined labels, minimum 24px target height, visible focus, no decorative clipping or hover-dependent transforms. Dependencies: existing portfolio markup and dark section. Residual risk: physical touch-device and cross-browser coverage pending. Verification reviewer: pending. Rollback: revert this change commit. Local Chromium executable was missing its underlying binary, so local browser verification is unavailable; live deployment verification is required.
 
@@ -254,3 +256,7 @@ CR-020 implementation: append a single existing-style View project link to the P
 CR-020 verification evidence (2026-12-23): commit `7b84811`; [site check passed](https://github.com/binesheb/binesheb.github.io/actions/runs/51305476152). Fresh desktop homepage confirmed five portfolio links, Parking Management direct URL, visible label opacity 1, target _blank and rel noopener; Tab from LetterVault focused Parking Management with solid 3px outline. Scoped link correction VERIFIED; physical touch/cross-browser coverage remains pending. Reviewer: ChatGPT.
 
 CR-021 implementation: add exactly five descriptive aria-label attributes to existing project links; each starts with the corresponding visible text and adds the project name. All hrefs, targets, rel, classes, visible text, CSS, JavaScript and non-project markup are unchanged. Exact inverse source assertion passed. No changes to CR-013 HOLD. Residual risk: real assistive-technology/device coverage beyond browser accessibility tree remains pending; keep labels aligned when project names change. Rollback: revert this change commit.
+
+CR-021 verification evidence (2026-12-23): commit `2085383`; [site check passed](https://github.com/binesheb/binesheb.github.io/actions/runs/51306165609). Fresh live desktop accessibility tree confirmed all five unique project names and corresponding direct GitHub destinations; visible labels remain unchanged, opacity 1; six navigation links and six expertise headings retained. Scoped accessible-name gate VERIFIED. Physical device and individual screen-reader testing remain pending. Reviewer: ChatGPT.
+
+CR-022 owner decision (2026-12-23): HOLD. No website modification authorized. Revisit after remaining changes; only this roadmap records the decision.
