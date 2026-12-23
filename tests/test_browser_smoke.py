@@ -4,6 +4,9 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from threading import Thread
 import unittest
+import json
+import os
+import re
 
 from playwright.sync_api import expect, sync_playwright
 
@@ -155,6 +158,39 @@ class BrowserSmoke(unittest.TestCase):
         page.get_by_role("link", name="About", exact=True).click()
         expect(page).to_have_url(self.base + "/#about-me")
         expect(page.get_by_role("heading", name="About Me")).to_be_visible()
+
+    def test_accessibility_audit(self):
+        script = os.environ.get("AXE_SCRIPT")
+        self.assertTrue(script and Path(script).is_file(),
+                        "Set AXE_SCRIPT to the pinned axe-core script")
+        reports = {}
+        for name, width, height, path, status in (
+            ("desktop", 1280, 800, "/", 200),
+            ("mobile", 360, 740, "/", 200),
+            ("mobile-expanded", 360, 740, "/", 200),
+            ("not-found", 360, 740, "/__axe_missing__", 404),
+        ):
+            page = self.open_page(width=width, height=height, reduced="reduce",
+                                  path=path, status=status)
+            if name == "mobile-expanded":
+                page.get_by_role("button", name="Toggle navigation").click()
+                expect(page.locator("#navbarNavAltMarkup")).to_have_class(
+                    re.compile(r"\\bshow\\b"))
+            page.add_script_tag(path=script)
+            result = page.evaluate("""async () => await axe.run(document, {
+                runOnly: {type: 'tag', values: [
+                    'wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'
+                ]}
+            })""")
+            reports[name] = {key: result[key] for key in
+                             ("violations", "incomplete", "passes")}
+        print("Accessibility audit report:", json.dumps(reports), flush=True)
+        blocking = [(name, item["id"], item["impact"],
+                     [node["target"] for node in item["nodes"]])
+                    for name, report in reports.items()
+                    for item in report["violations"]
+                    if item["impact"] in ("critical", "serious")]
+        self.assertEqual(blocking, [], "Blocking accessibility violations")
 
     def test_custom_404(self):
         page = self.open_page(path="/__browser_smoke_missing__", status=404)
