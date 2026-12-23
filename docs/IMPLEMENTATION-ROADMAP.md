@@ -186,7 +186,7 @@ One change at a time. Propose evidence, requirement, rationale, approach, impact
 | CR-078 | Featured projects | APPROVED, 2026-12-23 | VERIFIED | BINESH OS, LetterVault and OpenTV featured above nine existing filterable cards; source checks passed; owner confirmed verification. |
 | CR-079 | Professional contact section | APPROVED, 2026-12-23 | VERIFIED | Four enquiry categories, existing email and social links, city-level location; no backend or tracking; source checks passed; owner confirmed verification. |
 | CR-080 | Professional footer | APPROVED, 2026-12-23 | VERIFIED | Existing logo, four section links, three contact links and back-to-top anchor; responsive Bootstrap layout; source checks passed; owner confirmed verification. |
-| CR-081 | Website-wide visual consistency | APPROVED, 2026-12-23 | FIXED—UNVERIFIED | Scoped spacing, heading rhythm, portfolio card styling, filter contrast, focus outlines and dropdown wrapping; existing palette and hero retained; source checks passed; rendered desktop/mobile review pending. |
+| CR-081 | Website-wide visual consistency | APPROVED, 2026-12-23 | VERIFIED | Scoped spacing, heading rhythm, portfolio card styling, filter contrast, focus outlines and dropdown wrapping; existing palette and hero retained; source checks passed; owner confirmed verification. |
 
 **Hold queue:** CR-013 — hero photograph JavaScript dependency; CR-022 — skip to main content; CR-063 — manual animation pause/resume; CR-065 — section navigation history. Review after remaining changes.
 
