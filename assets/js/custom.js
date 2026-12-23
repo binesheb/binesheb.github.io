@@ -171,43 +171,6 @@ $(document).ready(function($) {
         });
     });
 
-    $(".ts-labels-inside-input input, .ts-labels-inside-input textarea").focusin(function() {
-        $(this).parent().find("label").addClass("focused");
-        })
-        .focusout(function() {
-            if( $(this).val().length === 0 ){
-                $(this).parent().find("label").removeClass("focused")
-        }
-    });
-
-    $("select").each(function(){
-        $(this).wrap('<div class="select-wrapper"></div>');
-    });
-
-    $(".ts-form-email [type='submit']").each(function(){
-        var text = $(this).text();
-        $(this).html("").append("<span>"+ text +"</span>").prepend("<div class='status'><i class='fas fa-circle-notch fa-spin spinner'></i></div>");
-    });
-
-    $(".ts-form-email .btn[type='submit']").on("click", function(e){
-        var $button = $(this);
-        var $form = $(this).closest("form");
-        var pathToPhp = $(this).closest("form").attr("data-php-path");
-        $form.validate({
-            submitHandler: function() {
-                $button.addClass("processing");
-                $.post( pathToPhp, $form.serialize(),  function(response) {
-                    $button.addClass("done").find(".status").append(response).prop("disabled", true);
-                });
-                return false;
-            }
-        });
-    });
-
-    $("form:not(.ts-form-email)").each(function(){
-        $(this).validate();
-    });
-
     $(".progress").each(function(){
         var $this = $(this);
         $this.find(".ts-progress-value").text( $this.attr("data-progress-width") );
