@@ -10,6 +10,7 @@ This project follows [Semantic Versioning](https://semver.org/). For this static
 - Added LetterVault / JCMS to selected projects, highlighting verified application architecture, correspondence workflows, access controls and document-rendering capabilities.
 
 ### Fixed
+- CR-009: version the main stylesheet URL to avoid reuse of stale stylesheet cache entries after changes.
 - CR-008: show the primary name heading independently of the image-loading callback without changing other animations.
 - CR-007: provide a light hero fallback background with isolated stacking to preserve the photograph layer.
 - CR-006: improve the 404 return button contrast to WCAG AA for normal-sized white text.
