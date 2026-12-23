@@ -26,27 +26,51 @@ $(document).ready(function($) {
         $("body").addClass("loading-done");
         $("#ts-hero .ts-bubble-border").each(function(){
             var $this = $(this);
-            var $active = $(this).find(".active");
+            var $titles = $this.find(".ts-title-rotate span");
+            var $active = $titles.first();
+            var motion = typeof window.matchMedia === "function"
+                ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
+            var entranceTimer, rotationTimer, transitionTimer;
 
-            $this.width( $this.find(".active").outerWidth() );
-            $this.height( $this.find(".active").outerHeight() );
+            function syncMotion() {
+                clearTimeout(entranceTimer);
+                clearInterval(rotationTimer);
+                clearTimeout(transitionTimer);
+                $titles.removeClass("active out");
+                $active = $titles.first().addClass("active");
+                $this.removeClass("in");
 
-            setTimeout(function(){
-                $("#ts-hero .ts-bubble-border").addClass("in");
-                setInterval(function(){
-                    $this.find(".active").addClass("out");
-                    setTimeout(function(){
-                        var $next = $active.next().length ? $active.next() : $this.find(".ts-title-rotate span:first");
-                        $active.removeClass("active out");
-                        $this.width($next.outerWidth());
-                        $this.height($next.outerHeight());
-                        $active = $next;
-                        $active.addClass("active");
+                if (motion && motion.matches) {
+                    $this.css({ width: "", height: "" }).addClass("in");
+                    return;
+                }
 
-                    }, 1100);
-                }, 3000);
-            }, 500);
+                $this.width($active.outerWidth());
+                $this.height($active.outerHeight());
 
+                entranceTimer = setTimeout(function(){
+                    $this.addClass("in");
+                    rotationTimer = setInterval(function(){
+                        $active.addClass("out");
+                        transitionTimer = setTimeout(function(){
+                            var $next = $active.next().length ? $active.next() : $titles.first();
+                            $active.removeClass("active out");
+                            $this.width($next.outerWidth());
+                            $this.height($next.outerHeight());
+                            $active = $next.addClass("active");
+                        }, 1100);
+                    }, 3000);
+                }, 500);
+            }
+
+            syncMotion();
+            if (motion) {
+                if (typeof motion.addEventListener === "function") {
+                    motion.addEventListener("change", syncMotion);
+                } else if (typeof motion.addListener === "function") {
+                    motion.addListener(syncMotion);
+                }
+            }
         });
     });
 
