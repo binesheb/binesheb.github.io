@@ -1797,17 +1797,20 @@ body.has-loading-screen.loading-done:after {
     }
 }
 
-#ts-hero.ts-animate-hero-items .ts-social-icons {
-    opacity: 0;
-    transition: .3s ease;
-    transform: translateX(.3125rem) rotate(.002deg);
-    transition-delay: 1.2s;
-    transition-duration: 1s;
-}
+/* Social links stay usable without JavaScript and reveal immediately on focus. */
+@media (prefers-reduced-motion: no-preference) {
+    #ts-hero.ts-animate-hero-items .ts-social-icons {
+        animation: hero-social-enter 1s ease 1.2s both;
+    }
 
-body.loading-done #ts-hero.ts-animate-hero-items .ts-social-icons {
-    opacity: 1;
-    transform: translateX(0) rotate(.002deg);
+    #ts-hero.ts-animate-hero-items .ts-social-icons:focus-within {
+        animation: none;
+    }
+
+    @keyframes hero-social-enter {
+        from { opacity: 0; transform: translateX(.3125rem); }
+        to { opacity: 1; transform: translateX(0); }
+    }
 }
 
 /*-------------------------------------------
