@@ -23,6 +23,20 @@ python -m http.server 8000
 
 Then open `http://localhost:8000` in a browser.
 
+## Browser regression tests
+
+The Site check workflow now runs Chromium smoke tests after the existing source validation job. Tests use a local HTTP server; deployment remains unchanged.
+
+To run them locally with Python 3.12:
+
+```bash
+python -m pip install -r tests/requirements.txt
+python -m playwright install chromium
+python -m unittest discover -s tests -p 'test_*.py' -v
+```
+
+On Linux CI install browser dependencies with `python -m playwright install --with-deps chromium`. Coverage includes desktop and mobile navigation, hero title rotation and wrapping, short landscape/reduced motion, disabled-JavaScript fallback, local asset errors and the custom 404 response. A smoke-test pass checks repository content, not GitHub Pages deployment.
+
 ## Updating the site
 
 ### Automatic deployment

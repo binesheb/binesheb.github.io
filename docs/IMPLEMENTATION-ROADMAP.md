@@ -175,8 +175,9 @@ One change at a time. Propose evidence, requirement, rationale, approach, impact
 | CR-023 | SITE-A11Y-009: rotating professional titles exposed as a second top-level heading | APPROVED, 2026-12-23 | VERIFIED | Retain primary name H1; use non-heading title container with existing typography classes and animation; verify accessibility tree, computed styles, title rotation, CI and live delivery. |
 
 | CR-024 | SITE-A11Y-010: twenty section subheadings skip H3 | APPROVED, 2026-12-23 | FIXED—UNVERIFIED | Promote the 20 H4 elements to H3; preserve original typography at breakpoints and card hover transitions; verify structure, computed styles, CI and live delivery. |
+| CR-070 | QA-001: automated browser regression coverage | APPROVED, 2026-12-23 | FIXED—UNVERIFIED | Chromium smoke tests for desktop/mobile, navigation, rotating titles, reduced motion, disabled JS, missing assets and custom 404; existing Site check job runs before browser tests. Verify passing CI on main; live Pages and physical-device tests remain separate. |
 
-**Hold queue:** CR-013 — hero photograph JavaScript dependency; CR-022 — skip to main content; review after remaining changes.
+**Hold queue:** CR-013 — hero photograph JavaScript dependency; CR-022 — skip to main content; CR-063 — manual animation pause/resume; CR-065 — section navigation history. Review after remaining changes.
 
 CR-001 implementation: scoped CSS in `assets/css/style.css` only; always-visible underlined labels, minimum 24px target height, visible focus, no decorative clipping or hover-dependent transforms. Dependencies: existing portfolio markup and dark section. Residual risk: physical touch-device and cross-browser coverage pending. Verification reviewer: pending. Rollback: revert this change commit. Local Chromium executable was missing its underlying binary, so local browser verification is unavailable; live deployment verification is required.
 
