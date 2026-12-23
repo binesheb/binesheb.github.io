@@ -187,7 +187,7 @@ One change at a time. Propose evidence, requirement, rationale, approach, impact
 | CR-079 | Professional contact section | APPROVED, 2026-12-23 | VERIFIED | Four enquiry categories, existing email and social links, city-level location; no backend or tracking; source checks passed; owner confirmed verification. |
 | CR-080 | Professional footer | APPROVED, 2026-12-23 | VERIFIED | Existing logo, four section links, three contact links and back-to-top anchor; responsive Bootstrap layout; source checks passed; owner confirmed verification. |
 | CR-081 | Website-wide visual consistency | APPROVED, 2026-12-23 | VERIFIED | Scoped spacing, heading rhythm, portfolio card styling, filter contrast, focus outlines and dropdown wrapping; existing palette and hero retained; source checks passed; owner confirmed verification. |
-| CR-082 | Professional identity SEO | APPROVED, 2026-12-23 | FIXED—UNVERIFIED | Updated title and social descriptions; linked ProfilePage, Person and WebSite JSON-LD with approved education; existing canonical, robots and sitemap retained; JSON parse passed; external indexing and rich-result validation not performed. |
+| CR-082 | Professional identity SEO | APPROVED, 2026-12-23 | VERIFIED | Updated title and social descriptions; linked ProfilePage, Person and WebSite JSON-LD with approved education; existing canonical, robots and sitemap retained; JSON parse passed; owner confirmed verification; external indexing and rich-result validation not performed. |
 
 **Hold queue:** CR-013 — hero photograph JavaScript dependency; CR-022 — skip to main content; CR-063 — manual animation pause/resume; CR-065 — section navigation history. Review after remaining changes.
 
