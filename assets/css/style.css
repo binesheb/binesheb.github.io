@@ -2974,3 +2974,29 @@ E. Template Specific Elements
 html {
     scroll-padding-top: var(--section-scroll-offset, 6.5rem);
 }
+
+/* Keep the rotating headline inside its column on phones and tablets. */
+@media (max-width: 1199.98px) {
+    #ts-hero .ts-bubble-border {
+        max-width: 100%;
+        width: auto !important;
+        height: auto !important;
+        font-size: clamp(1.35rem, 4.5vw, 3.125rem);
+    }
+    #ts-hero .ts-bubble-border.hero-rotation-ready .ts-title-rotate {
+        position: static;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+    }
+    #ts-hero .ts-bubble-border .ts-title-rotate span {
+        position: relative;
+        max-width: 100%;
+        min-width: 0;
+        padding: .9rem clamp(.8rem, 4vw, 1.5rem);
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+    #ts-hero .ts-bubble-border.hero-rotation-ready .ts-title-rotate span {
+        grid-area: 1 / 1;
+    }
+}

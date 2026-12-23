@@ -32,6 +32,12 @@ $(document).ready(function($) {
                 ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
             var entranceTimer, rotationTimer, transitionTimer;
 
+            function measureActiveTitle() {
+                if (motion && motion.matches) return;
+                $this.width($active.outerWidth());
+                $this.height($active.outerHeight());
+            }
+
             function syncMotion() {
                 clearTimeout(entranceTimer);
                 clearInterval(rotationTimer);
@@ -45,8 +51,7 @@ $(document).ready(function($) {
                     return;
                 }
 
-                $this.width($active.outerWidth());
-                $this.height($active.outerHeight());
+                measureActiveTitle();
 
                 entranceTimer = setTimeout(function(){
                     $this.addClass("hero-rotation-ready in");
@@ -55,15 +60,15 @@ $(document).ready(function($) {
                         transitionTimer = setTimeout(function(){
                             var $next = $active.next().length ? $active.next() : $titles.first();
                             $active.removeClass("active out");
-                            $this.width($next.outerWidth());
-                            $this.height($next.outerHeight());
                             $active = $next.addClass("active");
+                            measureActiveTitle();
                         }, 1100);
                     }, 3000);
                 }, 500);
             }
 
             syncMotion();
+            window.addEventListener("resize", measureActiveTitle);
             if (motion) {
                 if (typeof motion.addEventListener === "function") {
                     motion.addEventListener("change", syncMotion);
