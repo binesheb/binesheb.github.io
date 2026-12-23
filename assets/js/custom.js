@@ -60,9 +60,6 @@ $(document).ready(function($) {
             }, 500);
 
         });
-        $("[data-animate]").scrolla({
-            mobile: true
-        });
     });
 
 
