@@ -87,9 +87,17 @@ $(document).ready(function($) {
 
     // Bootstrap 5 collapse API: close the expanded mobile menu after navigation.
     $('.navbar-nav .nav-link').on('click', function(){
-        var menu = document.querySelector('#navbarNavAltMarkup.show');
-        if (menu && window.bootstrap && window.bootstrap.Collapse) {
-            window.bootstrap.Collapse.getOrCreateInstance(menu, { toggle: false }).hide();
+        var menu = document.getElementById('navbarNavAltMarkup');
+        if (!menu || !window.bootstrap || !window.bootstrap.Collapse) return;
+        var collapse = window.bootstrap.Collapse.getOrCreateInstance(menu, { toggle: false });
+        if (menu.classList.contains('show')) {
+            collapse.hide();
+        } else if (menu.classList.contains('collapsing') &&
+                   document.querySelector('[aria-controls="navbarNavAltMarkup"][aria-expanded="true"]')) {
+            // Bootstrap ignores hide() during its opening transition.
+            menu.addEventListener('shown.bs.collapse', function () {
+                collapse.hide();
+            }, { once: true });
         }
     });
 
