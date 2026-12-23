@@ -144,7 +144,9 @@ One change at a time. Propose evidence, requirement, rationale, approach, impact
 | CR-007 | SITE-UX-001 / initial hero readability: transparent hero over dark body before image display | APPROVED, 2026-12-23 | FIXED—UNVERIFIED | Scoped light fallback and isolated stacking context; calculated name/subtitle contrast 12.49:1 and 6.78:1; verify image layer, live page, CI/Pages and delayed/unavailable-image behavior. |
 | CR-008 | SITE-A11Y-003 (related): primary name starts invisible until JS adds loading-done | APPROVED, 2026-12-23 | FIXED—UNVERIFIED | Source assertion: default opacity 1, no translation/transition; remove redundant loading-done heading rule; other CSS byte-for-byte preserved. Verify CI/Pages, browser heading and failed/delayed JS behavior. |
 
-| CR-009 | SITE-OPS-001 (related): unversioned main CSS URL can serve stale styles | APPROVED, 2026-12-23 | FIXED—UNVERIFIED | Exact one-attribute version change; verify successful CI/Pages, updated live stylesheet and CR-008 computed heading styles. |
+| CR-009 | SITE-OPS-001 (related): unversioned main CSS URL can serve stale styles | APPROVED, 2026-12-23 | VERIFIED | Exact one-attribute version change; verify successful CI/Pages, updated live stylesheet and CR-008 computed heading styles. |
+
+| CR-010 | SITE-UX-001 (related): hero subtitle crosses dark portrait | APPROVED, 2026-12-23 | FIXED—UNVERIFIED | Scoped 28rem maximum width; version CSS by blob hash; verify desktop wrapping, contrast against image, responsive layout, CI and live delivery. |
 
 **Hold queue:** Empty.
 
@@ -181,3 +183,7 @@ CR-008 implementation: change only the primary name heading CSS to default opaci
 CR-008 verification evidence (2026-12-23): commit `942be69`; [site check passed](https://github.com/binesheb/binesheb.github.io/actions/runs/51283052731), [Pages deployment passed](https://github.com/binesheb/binesheb.github.io/actions/runs/51283050629). Source assertions passed; desktop browser still loaded the obsolete unversioned stylesheet (old heading opacity 0 and 1s transition before loading-done). Exact cause not established; retain FIXED—UNVERIFIED pending CR-009 and delayed/disabled-JS verification. Reviewer: ChatGPT.
 
 CR-009 implementation: append `?v=942be69` to the main stylesheet href in `index.html` only. Version identifies the commit containing the current stylesheet revision; update to the corresponding revision whenever the stylesheet changes. Existing CI strips URL query strings for path checks. No CSS/JS or other HTML changes. Residual risk: stale HTML or intermediary caches may still delay delivery; browser verification and future manual version maintenance required. Rollback: revert this change commit.
+
+CR-009 verification evidence (2026-12-23): commit `ca77629`; [site check passed](https://github.com/binesheb/binesheb.github.io/actions/runs/51284146552). Live desktop browser loaded versioned CSS, with primary name opacity 1, transform none, transition 0s. Live publication confirmed; separate Pages workflow result not available. CR-009 scoped gate VERIFIED. CR-008 desktop computed style gate passed; disabled/delayed JavaScript tests remain pending. Reviewer: ChatGPT.
+
+CR-010 implementation: add only `#ts-hero h3 { max-width: 28rem; }` to primary stylesheet. Update stylesheet query parameter to `d721aaa71c43` (prefix of exact CSS Git blob hash; avoids circular commit hash dependency). This is a width cap, not a fixed width; copy, font, portrait and rotating titles remain unchanged. Desktop subtitle previously 710px wide at 1363px viewport, visibly overlapping jacket. Residual risk: portrait cropping and mobile layouts may still need separate treatment; verify before marking complete. Rollback: revert this change commit.

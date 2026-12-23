@@ -1771,6 +1771,10 @@ body.has-loading-screen.loading-done:after {
     isolation: isolate;
 }
 
+#ts-hero h3 {
+    max-width: 28rem;
+}
+
 #ts-hero .ts-background-image {
     background-position: top center;
 }
