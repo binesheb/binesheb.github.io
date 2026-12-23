@@ -1767,6 +1767,8 @@ body.has-loading-screen.loading-done:after {
     height: 100vh;
     position: relative;
     overflow: hidden;
+    background-color: #f4f4f4;
+    isolation: isolate;
 }
 
 #ts-hero .ts-background-image {
