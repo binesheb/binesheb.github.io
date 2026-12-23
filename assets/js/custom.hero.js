@@ -15,27 +15,6 @@
         }
     });
 
-    var cards = document.querySelectorAll("#my-expertise .ts-item");
-    var expertise = [
-        ["Technology & Software", "Building practical websites, applications, APIs, dashboards and digital tools that turn operational requirements into usable systems."],
-        ["Photography", "Photography focused on people, places, products, architecture, travel and everyday moments, with an emphasis on composition and visual storytelling."],
-        ["Creative Production", "Working with photography, video and digital content to document ideas, communicate information and support creative and professional projects."],
-        ["Design & Communication", "Creating clear digital experiences, interfaces, visual systems and communication where function and presentation need to work together."],
-        ["Engineering & Systems", "Designing connected solutions across hardware, software, networking and automation, with attention to reliability, maintainability and real-world constraints."],
-        ["Apps & Automation", "Developing focused applications and automation workflows that connect people, processes, devices and data while reducing repetitive work."]
-    ];
-    cards.forEach(function(card, index) {
-        if (!expertise[index]) return;
-        var title = card.querySelector("h4");
-        var body = card.querySelector(".ts-item-body p");
-        if (title) title.textContent = expertise[index][0];
-        if (body) body.textContent = expertise[index][1];
-        var footer = card.querySelector(".ts-item-footer");
-        if (footer) footer.style.display = "none";
-        var icon = card.querySelector(".icon img");
-        if (icon) icon.alt = expertise[index][0];
-    });
-
     var contactLink = document.querySelector('#about-me a[href="#contact"]');
     if (contactLink) contactLink.href = "#form-contact";
 

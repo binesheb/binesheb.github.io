@@ -136,8 +136,9 @@ One change at a time. Propose evidence, requirement, rationale, approach, impact
 | Change ID | Finding | Owner decision | Status | Acceptance / verification |
 |---|---|---|---|---|
 | CR-001 | SITE-UX-002 / SITE-A11Y-001: project links hidden until hover | APPROVED, 2026-12-23 | FIXED—UNVERIFIED | Existing three links visible without hover; keyboard focus, touch activation, unchanged destinations, regression check, successful CI and Pages deployment. |
-
 | CR-002 | SITE-CNT-002: script replaces first About paragraph with overlapping biography | APPROVED, 2026-12-23 | FIXED—UNVERIFIED | Node syntax and simulated DOM regression passed; verify committed and live script, unchanged HTML, CI and Pages deployment; real-browser check pending. |
+
+| CR-003 | SITE-CNT-001: runtime expertise rewrite mismatches icons and content | APPROVED, 2026-12-23 | FIXED—UNVERIFIED | Node syntax and isolated simulated DOM regression passed; verify all six cards against canonical HTML, committed/live script, CI/Pages and browser regression. |
 
 **Hold queue:** Empty.
 
@@ -146,3 +147,7 @@ CR-001 implementation: scoped CSS in `assets/css/style.css` only; always-visible
 CR-001 verification evidence (2026-12-23): commit `b3a85b0`; [site check passed](https://github.com/binesheb/binesheb.github.io/actions/runs/51274837811), [Pages deployment passed](https://github.com/binesheb/binesheb.github.io/actions/runs/51274836462). Live HTML and CSS byte-for-byte matched repository files; all three original project URLs retained. Browser keyboard/touch and visual checks remain outstanding; retain FIXED—UNVERIFIED. Reviewer: ChatGPT source/deployment review.
 
 CR-002 implementation: remove only About paragraph rewrite from `assets/js/custom.hero.js`, preserving three canonical paragraphs in `index.html`. Node syntax validation and isolated simulated DOM regression reproduce the old rewrite, demonstrate new script does not mutate the first paragraph, and confirm identical other script behavior (hero, social, expertise, contact, nav). No biography rewrite or unrelated behavior change. Residual risk: full-browser visual regression remains pending. Rollback: revert this change commit.
+
+CR-002 verification evidence (2026-12-23): commit `69c4367`; [site check passed](https://github.com/binesheb/binesheb.github.io/actions/runs/51275421248), [Pages deployment passed](https://github.com/binesheb/binesheb.github.io/actions/runs/51275419257). Live script and HTML byte-for-byte matched expected files; CR-001 CSS hash retained. Isolated simulated DOM assertions passed. Source and deployment verified; real-browser visual check remains pending (FIXED—UNVERIFIED for the complete acceptance gate). Reviewer: ChatGPT source/deployment review.
+
+CR-003 implementation: remove the expertise rewrite block from `assets/js/custom.hero.js` only. All six titles, descriptions, actual icon sources and alt attributes are preserved in unchanged `index.html`; no active expertise footer markup was present. Node syntax check and simulated DOM regression reproduced old inconsistent card ordering, confirmed no mutation of canonical content and identical unrelated hero/social/contact/nav behavior; CR-002 remains intact. Residual risk: full-browser visual and touch checks pending. Rollback: revert this change commit.
