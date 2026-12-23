@@ -3007,3 +3007,38 @@ html {
         grid-area: 1 / 1;
     }
 }
+
+/* Preserve the site's Bootstrap 4 layout metrics after the Bootstrap 5 migration. */
+:root {
+    scroll-behavior: auto;
+}
+.container, .row {
+    --bs-gutter-x: 30px;
+}
+@media (min-width: 1400px) {
+    .container { max-width: 1140px; }
+}
+.h3 { font-size: 1.75rem; }
+.h4 { font-size: 1.5rem; }
+a { text-decoration: none; }
+a:hover { text-decoration: none; }
+.navbar {
+    padding-left: 1rem;
+    padding-right: 1rem;
+    --bs-navbar-color: rgba(0, 0, 0, .5);
+    --bs-navbar-hover-color: rgba(0, 0, 0, .7);
+    --bs-navbar-active-color: rgba(0, 0, 0, .9);
+}
+.navbar a:hover, .btn:hover { text-decoration: none; }
+.btn-primary {
+    --bs-btn-color: #fff;
+    --bs-btn-bg: #f26c4f;
+    --bs-btn-border-color: #f26c4f;
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: #f26c4f;
+    --bs-btn-hover-border-color: #f26c4f;
+    --bs-btn-active-color: #fff;
+    --bs-btn-active-bg: #f26c4f;
+    --bs-btn-active-border-color: #f26c4f;
+    --bs-btn-focus-shadow-rgb: 242, 108, 79;
+}

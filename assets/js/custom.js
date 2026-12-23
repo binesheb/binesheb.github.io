@@ -85,9 +85,13 @@ $(document).ready(function($) {
         //alert( $(this).width() );
     });
 
-	$('.navbar-nav .nav-link').on('click', function(){
-		$('.navbar-collapse').collapse('hide');
-	});
+    // Bootstrap 5 collapse API: close the expanded mobile menu after navigation.
+    $('.navbar-nav .nav-link').on('click', function(){
+        var menu = document.querySelector('#navbarNavAltMarkup.show');
+        if (menu && window.bootstrap && window.bootstrap.Collapse) {
+            window.bootstrap.Collapse.getOrCreateInstance(menu, { toggle: false }).hide();
+        }
+    });
 
 // On SCROLL actions
 
