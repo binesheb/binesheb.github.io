@@ -152,7 +152,9 @@ One change at a time. Propose evidence, requirement, rationale, approach, impact
 
 | CR-012 | SITE-A11Y-003 (related): six expertise cards hidden by default until script-driven scroll animation | APPROVED, 2026-12-23 | FIXED—UNVERIFIED | Remove only six data-animate and five data-delay attributes; unchanged content, icons and layout; verify live opacity, CI and disabled-JS behavior. |
 
-**Hold queue:** Empty.
+| CR-013 | SITE-PERF-005 (related): hero photo assigned and revealed through JavaScript with delayed entrance | HOLD, 2026-12-23 | HOLD—NOT IMPLEMENTED | Proposed direct CSS image reference, default visible layer, removal of photo-only animation, versioned CSS, live and disabled-JS verification. Revisit after remaining changes. |
+
+**Hold queue:** CR-013 — hero photograph JavaScript dependency; review after remaining changes.
 
 CR-001 implementation: scoped CSS in `assets/css/style.css` only; always-visible underlined labels, minimum 24px target height, visible focus, no decorative clipping or hover-dependent transforms. Dependencies: existing portfolio markup and dark section. Residual risk: physical touch-device and cross-browser coverage pending. Verification reviewer: pending. Rollback: revert this change commit. Local Chromium executable was missing its underlying binary, so local browser verification is unavailable; live deployment verification is required.
 
@@ -199,3 +201,7 @@ CR-011 implementation: replace only `#F97536` with `#B94316` in the rotating her
 CR-011 verification evidence (2026-12-23): commit `c8509c0`; [site check passed](https://github.com/binesheb/binesheb.github.io/actions/runs/51289312045). Live desktop computed title color rgb(185,67,22), font size 56px, fallback rgb(244,244,244), Engineer and Systems Builder rotation observed, all six title strings retained. Original photograph and 448px subtitle preserved. Contrast is 4.924:1 against fallback only; mobile and all photograph crops remain unverified; separate Pages workflow result unavailable. Reviewer: ChatGPT.
 
 CR-012 implementation: remove six `data-animate="ts-fadeInUp"` attributes and five corresponding `data-delay` attributes from the expertise cards only. No CSS or script changes. Existing card markup, headings, descriptions, icons and classes preserved. Baseline CSS sets opacity 0 for [data-animate] and custom.js invokes scrolla in imagesLoaded callback; live browser observed all six card opacities 0 before scrolling. After removal the cards no longer match that hiding selector or animation initialization. Residual risk: disabled-JS browser and responsive verification pending. Rollback: revert this change commit.
+
+CR-012 verification evidence (2026-12-23): commit `e2094d1`; [site check passed](https://github.com/binesheb/binesheb.github.io/actions/runs/51299427993). Fresh live homepage revision `?v=e2094d1` verified all six card opacities 1, animation-name none, zero animation-specific attributes; desktop 1363px three-column layout, original titles/icons and previous hero corrections retained. Ordinary URL initially served cached HTML. Disabled-JavaScript and mobile browser tests remain pending; separate Pages workflow result unavailable. Reviewer: ChatGPT.
+
+CR-013 owner decision (2026-12-23): HOLD. No implementation authorized; retain original photograph URL, animation, opacity rules and callback dependency unchanged. Revisit after all other changes have been reviewed.
