@@ -1764,11 +1764,18 @@ body.has-loading-screen.loading-done:after {
 
 #ts-hero {
     display: flex;
-    height: 100vh;
+    min-height: 100vh;
+    min-height: 100svh;
     position: relative;
     overflow: hidden;
     background-color: #f4f4f4;
     isolation: isolate;
+}
+
+/* Allow content to determine height while keeping it clear of the header and explore button. */
+#ts-hero > .container {
+    padding-top: var(--section-scroll-offset, 6.5rem);
+    padding-bottom: var(--section-scroll-offset, 6.5rem);
 }
 
 #ts-hero h3 {
