@@ -1776,10 +1776,9 @@ body.has-loading-screen.loading-done:after {
 }
 
 #ts-hero.ts-animate-hero-items h1:not(.ts-bubble-border) {
-    opacity: 0;
-    transition: .5s cubic-bezier(.03, .18, .05, 1.01);
-    transition-duration: 1s;
-    transform: translateY(1.25rem);
+    opacity: 1;
+    transform: none;
+    transition: none;
 }
 
 #ts-hero.ts-animate-hero-items .ts-background {
@@ -1798,11 +1797,6 @@ body.has-loading-screen.loading-done:after {
 
 body.loading-done #ts-hero.ts-animate-hero-items .ts-background {
     opacity: 1;
-}
-
-body.loading-done #ts-hero.ts-animate-hero-items h1:not(.ts-bubble-border) {
-    opacity: 1;
-    transform: translateY(0);
 }
 
 body.loading-done #ts-hero.ts-animate-hero-items .ts-social-icons {
