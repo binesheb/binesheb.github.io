@@ -10,6 +10,7 @@ This project follows [Semantic Versioning](https://semver.org/). For this static
 - Added LetterVault / JCMS to selected projects, highlighting verified application architecture, correspondence workflows, access controls and document-rendering capabilities.
 
 ### Fixed
+- CR-004: retain the existing Capabilities navigation link by removing runtime navbar link deletion.
 - CR-003: preserve the six canonical expertise cards, including titles, descriptions and icons, by removing runtime content rewriting.
 - CR-002: preserve canonical About Me text by removing the duplicate JavaScript biography replacement.
 - CR-001: keep existing portfolio project links visible without hover and provide a visible keyboard focus outline.
