@@ -175,7 +175,7 @@ class BrowserSmoke(unittest.TestCase):
             if name == "mobile-expanded":
                 page.get_by_role("button", name="Toggle navigation").click()
                 expect(page.locator("#navbarNavAltMarkup")).to_have_class(
-                    re.compile(r"\\bshow\\b"))
+                    re.compile(r"\bshow\b"))
             page.add_script_tag(path=script)
             result = page.evaluate("""async () => await axe.run(document, {
                 runOnly: {type: 'tag', values: [
