@@ -1600,6 +1600,37 @@ form.ts-labels-inside-input .form-group label.focused,
     transform: translateX(0%);
 }
 
+/* CR-001: Keep portfolio actions visible without hover, including touch and keyboard. */
+#portfolio .ts-link-arrow-effect {
+    display: inline-flex;
+    align-items: center;
+    min-height: 24px;
+    padding: .25rem .125rem;
+    overflow: visible;
+    color: #ff956b;
+    text-decoration: underline;
+    text-underline-offset: .2em;
+}
+
+#portfolio .ts-link-arrow-effect:before {
+    content: none;
+}
+
+#portfolio .ts-link-arrow-effect span {
+    transform: none;
+    transition: none;
+}
+
+#portfolio .ts-link-arrow-effect:hover,
+#portfolio .ts-link-arrow-effect:focus {
+    color: #fff;
+}
+
+#portfolio .ts-link-arrow-effect:focus {
+    outline: 2px solid #ff956b;
+    outline-offset: 3px;
+}
+
 .ts-item .icon, .ts-item h4, .ts-item p {
     transition: .3s ease;
     transform: translateY(0);

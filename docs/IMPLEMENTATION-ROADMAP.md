@@ -127,3 +127,16 @@ Static public portfolio website. README describes HTML/assets, local preview, Gi
 
 ### Review boundary
 No tests/build/browser/accessibility audit, dependency/license/secret scan, external link crawl or live deployment check was run. Root directory listing returned 404 through one retrieval route; targeted files above were retrieved. `SECURITY.md`, `ROADMAP.md`, `_config.yml` and root `.gitignore` were not found at checked paths; equivalent material elsewhere is not ruled out. No production/site source changes were made.
+
+
+## Owner-controlled improvement register — 2026-12-23
+
+One change at a time. Propose evidence, requirement, rationale, approach, impact and acceptance tests; implement only after owner approval. HOLD items return after the other changes are reviewed. Reassess the website and repository after each commit; do not mark VERIFIED without objective evidence. No unrelated changes are authorized by a single approval.
+
+| Change ID | Finding | Owner decision | Status | Acceptance / verification |
+|---|---|---|---|---|
+| CR-001 | SITE-UX-002 / SITE-A11Y-001: project links hidden until hover | APPROVED, 2026-12-23 | FIXED—UNVERIFIED | Existing three links visible without hover; keyboard focus, touch activation, unchanged destinations, regression check, successful CI and Pages deployment. |
+
+**Hold queue:** Empty.
+
+CR-001 implementation: scoped CSS in `assets/css/style.css` only; always-visible underlined labels, minimum 24px target height, visible focus, no decorative clipping or hover-dependent transforms. Dependencies: existing portfolio markup and dark section. Residual risk: physical touch-device and cross-browser coverage pending. Verification reviewer: pending. Rollback: revert this change commit. Local Chromium executable was missing its underlying binary, so local browser verification is unavailable; live deployment verification is required.
