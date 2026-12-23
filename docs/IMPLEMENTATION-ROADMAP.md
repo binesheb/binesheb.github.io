@@ -177,6 +177,7 @@ One change at a time. Propose evidence, requirement, rationale, approach, impact
 | CR-024 | SITE-A11Y-010: twenty section subheadings skip H3 | APPROVED, 2026-12-23 | FIXED—UNVERIFIED | Promote the 20 H4 elements to H3; preserve original typography at breakpoints and card hover transitions; verify structure, computed styles, CI and live delivery. |
 | CR-070 | QA-001: automated browser regression coverage | APPROVED, 2026-12-23 | VERIFIED | Chromium smoke tests for desktop/mobile, navigation, rotating titles, reduced motion, disabled JS, missing assets and custom 404; existing Site check job runs before browser tests. Verify passing CI on main; live Pages and physical-device tests remain separate. |
 | CR-071 | QA-002: mobile navigation opening-transition race | APPROVED, 2026-12-23 | VERIFIED | Defer collapse hide until shown.bs.collapse when opening; preserve tests. Site check run 51350666543 passed; owner confirmed manual verification. |
+| CR-072 | QA-003: automated accessibility audit | APPROVED, 2026-12-23 | FIXED—UNVERIFIED | Pinned axe-core; desktop, mobile, expanded navigation and 404; zero serious/critical findings; preserve smoke tests; review incomplete results. |
 
 **Hold queue:** CR-013 — hero photograph JavaScript dependency; CR-022 — skip to main content; CR-063 — manual animation pause/resume; CR-065 — section navigation history. Review after remaining changes.
 
@@ -275,3 +276,6 @@ CR-024 implementation: promote exactly 20 H4 tags to H3, maintaining text and ex
 
 
 CR-071 verification (2026-12-23): original run 51349777761 failed mobile aria-expanded assertion. Fix ffaa217 and cache revision 8598522; [Site check](https://github.com/binesheb/binesheb.github.io/actions/runs/51350666543) passed source and browser jobs. Owner reported manual verification. Independent live deployment inspection and physical device details not recorded. Rollback: revert both implementation commits. CR-063 and CR-065 remain HOLD.
+
+
+CR-072 implementation: commits 463b5c7 and 254c808; axe-core 4.10.3 installed in runner temporary directory with lifecycle scripts disabled. Four reduced-motion browser states audited; JSON reports in CI logs; serious/critical findings fail the gate. Manual accessibility and normal-motion visual checks remain necessary. CI evidence pending. Rollback: revert both implementation commits. Holds unchanged.
