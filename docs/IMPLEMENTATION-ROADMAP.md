@@ -190,6 +190,7 @@ One change at a time. Propose evidence, requirement, rationale, approach, impact
 | CR-082 | Professional identity SEO | APPROVED, 2026-12-23 | VERIFIED | Updated title and social descriptions; linked ProfilePage, Person and WebSite JSON-LD with approved education; existing canonical, robots and sitemap retained; JSON parse passed; owner confirmed verification; external indexing and rich-result validation not performed. |
 | CR-083 | Professional CV and contact email | APPROVED, 2026-12-23 | HOLD | Email updated in 977bed5; approved PDF awaits owner upload; download link and live verification pending. |
 | CR-084 | Website loading optimization | APPROVED, 2026-12-23 | VERIFIED | Commit 1057018 defers six scripts in original dependency order and adds logo loading hints; existing font swap and image dimensions retained. Repository readback exact. Owner confirmed tested and working on 2026-12-23; quantitative performance measurements pending; no new CI. |
+| CR-085 | Professional content audit | APPROVED, 2026-12-23 | IMPLEMENTED | Commit 84d2cfe aligns experience, education, publication and patent application details with approved CV. Targeted repository readback passed; full string comparison did not match on initial readback. External link checks and owner browser verification pending. |
 
 **Hold queue:** CR-013 — hero photograph JavaScript dependency; CR-022 — skip to main content; CR-063 — manual animation pause/resume; CR-065 — section navigation history. Review after remaining changes.
 
