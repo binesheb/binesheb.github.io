@@ -195,3 +195,34 @@ $(".ts-scroll").on("click", function(event) {
         }
     }
 });
+
+// CR-077: progressive portfolio filtering; all cards remain visible without JavaScript.
+(function () {
+    var controls = document.getElementById('project-filters');
+    var grid = document.getElementById('project-grid');
+    var status = document.getElementById('project-filter-status');
+    if (!controls || !grid || !status) return;
+    var buttons = Array.from(controls.querySelectorAll('[data-project-filter]'));
+    var cards = Array.from(grid.querySelectorAll('[data-project-category]'));
+    if (!buttons.length || !cards.length) return;
+    function applyFilter(category) {
+        var count = 0;
+        cards.forEach(function (card) {
+            var visible = category === 'all' || card.dataset.projectCategory === category;
+            card.classList.toggle('d-none', !visible);
+            if (visible) count++;
+        });
+        buttons.forEach(function (button) {
+            var active = button.dataset.projectFilter === category;
+            button.setAttribute('aria-pressed', String(active));
+            button.classList.toggle('btn-dark', active);
+            button.classList.toggle('btn-outline-dark', !active);
+        });
+        status.textContent = 'Showing ' + count + ' of ' + cards.length + ' projects';
+    }
+    buttons.forEach(function (button) {
+        button.addEventListener('click', function () { applyFilter(button.dataset.projectFilter); });
+    });
+    applyFilter('all');
+    controls.classList.remove('d-none');
+})();
