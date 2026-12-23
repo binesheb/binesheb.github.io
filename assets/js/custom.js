@@ -60,19 +60,6 @@ $(document).ready(function($) {
 		$('.navbar-collapse').collapse('hide');
 	});
 
-    $(".progress").each(function(){
-        var $this = $(this);
-        $this.find(".ts-progress-value").text( $this.attr("data-progress-width") );
-        $this.isInViewport(function(status) {
-            if (status === "entered") {
-                $this.find(".progress-bar").width( $this.attr("data-progress-width") );
-                $this.find(".ts-progress-value").css("left", $this.attr("data-progress-width"));
-            }
-        });
-    });
-
-
-
 // On SCROLL actions
 
     $(window).on("scroll", function(){
