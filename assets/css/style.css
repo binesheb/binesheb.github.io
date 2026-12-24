@@ -3044,7 +3044,7 @@ a:hover { text-decoration: none; }
 }
 
 /* CR-081: shared content rhythm, scoped away from the hero and legacy animations. */
-#ts-content { --content-heading-gap: clamp(1.75rem, 4vw, 3rem); --content-section-space: clamp(3rem, 6vw, 5rem); }
+#ts-content { --content-heading-gap: clamp(1.5rem, 3vw, 2.5rem); --content-section-space: clamp(2.5rem, 4vw, 4rem); }
 #ts-content > section.ts-block { padding-top: var(--content-section-space); padding-bottom: var(--content-section-space); }
 #ts-content .ts-title { margin-bottom: var(--content-heading-gap); }
 #ts-content .ts-title > p { max-width: 48rem; margin-inline: auto; }
@@ -3063,3 +3063,7 @@ a:hover { text-decoration: none; }
 /* VC-001: Shared content card treatment; icon-based expertise stays unchanged. */
 .site-card { border: 1px solid rgba(255,255,255,.22) !important; border-radius: .5rem !important; padding: 1.5rem !important; }
 @media (max-width: 767.98px) { .site-card { padding: 1rem !important; } }
+
+/* VC-002: Remove redundant legacy bottom spacing within expertise cards. */
+#my-expertise .ts-item { padding-bottom: 0; }
+#my-expertise .row { row-gap: 1.5rem; }
