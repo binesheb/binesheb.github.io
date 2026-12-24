@@ -325,7 +325,7 @@ Status: PARTIALLY REVIEWED — RESTORATION APPROVAL PENDING. Enumerated 122 inde
 
 
 ### CR-097 — Content consolidation
-Status: IMPLEMENTED—OWNER TEST PENDING. Approved four editorial changes to Expertise, About Me opening, Capabilities and Contact introductions. Commit 42ef352; exact HTML readback and identical markup verified. All other content, links, CSS, JS and CI unchanged. CR-096 restored content retained. Owner visual acceptance pending.
+Status: VERIFIED — owner confirmed tested and working. Approved four editorial changes to Expertise, About Me opening, Capabilities and Contact introductions. Commit 42ef352; exact HTML readback and identical markup verified. All other content, links, CSS, JS and CI unchanged. CR-096 restored content retained. Owner visual acceptance pending.
 
 
 ### CR-097A — Dynamic hero title box
