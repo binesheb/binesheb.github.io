@@ -334,3 +334,7 @@ Status: VERIFIED — owner confirmed tested and working. Removed responsive auto
 
 ### CR-099 — Personal identity
 Status: VERIFIED — owner confirmed tested and working. PI-001 Beyond Engineering added within About; PI-002 reviewed logo usage (same icon asset in navigation, footer and favicon; consistent alt text, existing portrait social metadata retained); PI-003 historical footer statement restored; PI-004 existing GitHub and Instagram links contextualised, no unconfirmed profiles added. Commit 963a940; exact HTML readback, hero and href sequence unchanged. No CSS, JS or CI changes. External profile activity and rendered appearance not independently verified. PI-005 deferred to CR-102.
+
+
+### CR-100 — Final baseline acceptance
+Status: SOURCE AUDIT PASSED—OWNER FINAL ACCEPTANCE PENDING. CR-099 owner acceptance recorded in eaefa53. Baseline index blob 43a561b1cdfa250cf7b83c922685fd1f7747bbbf: unique IDs, internal anchors, all 11 rotating titles, image dimensions/alt attributes, and new-tab noopener checks passed. CR-097/097A/098/099 owner accepted. Existing holds CR-063, CR-065, CR-072, CR-083 remain; CR-094 independent live checks remain outstanding. No website or CI changes. Final owner acceptance is not independent browser, accessibility, performance or security certification. Future enhancements CR-101 onward separate from baseline.
