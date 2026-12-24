@@ -3147,3 +3147,26 @@ a:hover { text-decoration: none; }
         }
     }
 }
+
+/* BNSH Design System 01: shared palette and surface foundations. */
+:root {
+    --bnsh-obsidian: #08090c;
+    --bnsh-graphite: #171a21;
+    --bnsh-platinum: #f5f5f7;
+    --bnsh-titanium: #9299a5;
+    --bnsh-copper: #ff956b;
+    --bnsh-border: #343842;
+    --bnsh-radius: 12px;
+}
+body { background-color: var(--bnsh-obsidian); color: var(--bnsh-platinum); }
+#ts-content, #ts-footer { color: var(--bnsh-platinum); }
+#ts-content .site-card {
+    background-color: var(--bnsh-graphite);
+    border-color: var(--bnsh-border) !important;
+    border-radius: var(--bnsh-radius) !important;
+}
+#ts-content .site-card:focus-within { border-color: var(--bnsh-copper) !important; }
+@media (hover: hover) and (pointer: fine) {
+    #ts-content .site-card:has(a:hover, button:hover),
+    #ts-content #portfolio .site-card:hover { border-color: var(--bnsh-copper) !important; }
+}
