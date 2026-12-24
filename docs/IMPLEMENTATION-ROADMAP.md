@@ -309,7 +309,7 @@ CR-072 implementation: commits 463b5c7 and 254c808; axe-core 4.10.3 installed in
 | ID | Finding | Status | Implementation and verification |
 |---|---|---|---|
 | VC-001 | Inconsistent content card treatment | VERIFIED | CSS 6e1ea24 and HTML 35cd4e2 apply shared site-card to 34 cards; 1px white 22% border, 8px radius, 1.5rem padding desktop and 1rem mobile, existing grid and alignment retained. Exact source readback, unchanged text and links verified. Owner confirmed tested and working; independent visual test outstanding. No CI or dependencies. |
-| VC-002 | Excessive spacing risk | OPEN | Review rendered section rhythm. |
+| VC-002 | Excessive spacing risk | IMPLEMENTED—OWNER TEST PENDING | CSS ce2d1dc and HTML 17d92bf refine section padding to clamp(2.5rem,4vw,4rem), heading gap to clamp(1.5rem,3vw,2.5rem), remove legacy expertise bottom padding and About padding override; add 1.5rem expertise row gap. Exact source readback, unchanged text and hero verified. Live visual check outstanding. No CI. |
 | VC-003 | Heading overrides | OPEN | Review computed typography. |
 | VC-004 | Education column balance | OPEN | Review restored shlokas in rendered layout. |
 | VC-005 | Animation inconsistency | OPEN | Review intentional interaction differences. |
