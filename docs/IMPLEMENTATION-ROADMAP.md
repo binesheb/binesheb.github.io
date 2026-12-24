@@ -330,3 +330,7 @@ Status: VERIFIED — owner confirmed tested and working. Approved four editorial
 
 ### CR-097A — Dynamic hero title box
 Status: VERIFIED — owner confirmed tested and working. Removed responsive auto width/height override and overlapping grid; independently measure active title with column-width cap, wrapping and remeasure after rotation initialization. CSS 9fe1d3f, JS 996008d, HTML cache fe4b5c7. Exact source readback passed for all three. Existing 11 titles, timing, border animation and reduced-motion fallback retained. Independent browser testing of resize, wrapping and transitions pending. No CI additions.
+
+
+### CR-099 — Personal identity
+Status: IMPLEMENTED—OWNER TEST PENDING. PI-001 Beyond Engineering added within About; PI-002 reviewed logo usage (same icon asset in navigation, footer and favicon; consistent alt text, existing portrait social metadata retained); PI-003 historical footer statement restored; PI-004 existing GitHub and Instagram links contextualised, no unconfirmed profiles added. Commit 963a940; exact HTML readback, hero and href sequence unchanged. No CSS, JS or CI changes. External profile activity and rendered appearance not independently verified. PI-005 deferred to CR-102.
