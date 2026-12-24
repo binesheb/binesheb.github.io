@@ -3258,3 +3258,14 @@ body { background-color: var(--bnsh-obsidian); color: var(--bnsh-platinum); }
     #my-expertise .container > .row { grid-template-columns: repeat(4,minmax(0,1fr)); }
     #my-expertise .container > .row > div:nth-child(-n+2) { grid-column: span 2; }
 }
+
+/* BNSH Design System 07: professional experience timeline. */
+#professional-experience ol.list-unstyled { border-color: var(--bnsh-border) !important; margin-left: .5rem; padding-left: clamp(1.5rem, 4vw, 2.75rem) !important; }
+#professional-experience ol.list-unstyled > li { position: relative; background: var(--bnsh-graphite); border: 1px solid var(--bnsh-border); border-radius: var(--bnsh-radius); padding: clamp(1rem, 3vw, 1.75rem); }
+#professional-experience ol.list-unstyled > li::before { content: ""; position: absolute; top: 1.75rem; left: calc(-1 * clamp(1.5rem, 4vw, 2.75rem) - 7px); width: 12px; height: 12px; border-radius: 50%; background: var(--bnsh-titanium); border: 2px solid var(--bnsh-obsidian); }
+#professional-experience ol.list-unstyled > li:first-child::before { background: var(--bnsh-copper); }
+#professional-experience ol.list-unstyled > li:first-child { border-color: var(--bnsh-copper); }
+#professional-experience li h3 { color: var(--bnsh-platinum); margin-bottom: .65rem; }
+#professional-experience li p { color: var(--bnsh-titanium); }
+#professional-experience li p strong { color: var(--bnsh-platinum); }
+#professional-experience li p:last-child { margin-bottom: 0; }
