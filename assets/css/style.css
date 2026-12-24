@@ -3293,3 +3293,13 @@ body { background-color: var(--bnsh-obsidian); color: var(--bnsh-platinum); }
 #portfolio #project-grid .ts-item-body > a:last-child { margin-top: auto; align-self: flex-start; }
 #portfolio .site-card a { color: var(--bnsh-copper); }
 #portfolio .site-card a:not(.ts-link-arrow-effect) { text-decoration: underline; text-underline-offset: 3px; }
+
+/* BNSH Design System 10: shared project case study presentation. */
+.bnsh-case-study #ts-content > section > .container { max-width: 900px; }
+.bnsh-case-study #ts-content .ts-title h1 { font-size: clamp(2.5rem, 6vw, 4.75rem); line-height: 1.08; letter-spacing: -.045em; font-weight: 700; overflow-wrap: anywhere; }
+.bnsh-case-study #ts-content .ts-title > p { color: var(--bnsh-titanium); font-size: clamp(1.1rem, 2vw, 1.35rem); }
+.bnsh-case-study #ts-content .site-card { padding: clamp(1.25rem, 4vw, 3rem) !important; overflow-wrap: anywhere; }
+.bnsh-case-study #ts-content .site-card > h2 { margin-top: 2rem; padding-top: 1.25rem; border-top: 1px solid var(--bnsh-border); color: var(--bnsh-platinum); }
+.bnsh-case-study #ts-content .site-card > h2:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+.bnsh-case-study #ts-content a { color: var(--bnsh-copper); text-decoration: underline; text-underline-offset: 3px; }
+.bnsh-case-study #ts-content .site-card > p.small:last-child { color: var(--bnsh-titanium); border-top: 1px solid var(--bnsh-border); padding-top: 1rem; margin-bottom: 0; }
