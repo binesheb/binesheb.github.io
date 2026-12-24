@@ -3303,3 +3303,18 @@ body { background-color: var(--bnsh-obsidian); color: var(--bnsh-platinum); }
 .bnsh-case-study #ts-content .site-card > h2:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
 .bnsh-case-study #ts-content a { color: var(--bnsh-copper); text-decoration: underline; text-underline-offset: 3px; }
 .bnsh-case-study #ts-content .site-card > p.small:last-child { color: var(--bnsh-titanium); border-top: 1px solid var(--bnsh-border); padding-top: 1rem; margin-bottom: 0; }
+
+/* BNSH Design System 11: contact and shared footer. */
+#form-contact > .container { background: var(--bnsh-graphite); border: 1px solid var(--bnsh-border); border-radius: var(--bnsh-radius); padding: clamp(1.25rem, 5vw, 4rem); width: calc(100% - 2rem); }
+#form-contact .ts-title h2 { max-width: 18ch; margin-inline: auto; }
+#form-contact .ts-title p { margin-inline: auto; }
+#form-contact .site-card { background: var(--bnsh-obsidian); }
+#form-contact a.btn-primary { background: var(--bnsh-copper); border-color: var(--bnsh-copper); color: var(--bnsh-obsidian); border-radius: 999px; font-weight: 600; padding: .85rem 1.5rem; }
+#form-contact a:not(.btn) { color: var(--bnsh-copper); text-decoration: underline; text-underline-offset: 3px; }
+#ts-footer { background: var(--bnsh-obsidian); border-top: 1px solid var(--bnsh-border); }
+#ts-footer .row > div:first-child > p.h5 { font-size: clamp(1.35rem, 2.5vw, 2rem); font-weight: 700; letter-spacing: -.025em; }
+#ts-footer .row > div:first-child > p.small, #ts-footer small { color: var(--bnsh-titanium); }
+#ts-footer h2 { color: var(--bnsh-platinum); font-weight: 600; }
+#ts-footer a { color: var(--bnsh-titanium); overflow-wrap: anywhere; }
+#ts-footer a:hover, #ts-footer a:focus-visible { color: var(--bnsh-copper); text-decoration: underline; text-underline-offset: 3px; }
+#ts-footer .border-top { border-color: var(--bnsh-border) !important; }
