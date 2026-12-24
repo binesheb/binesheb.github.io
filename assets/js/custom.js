@@ -34,8 +34,11 @@ $(document).ready(function($) {
 
             function measureActiveTitle() {
                 if (motion && motion.matches) return;
-                $this.width($active.outerWidth());
-                $this.height($active.outerHeight());
+                var available = $this.parent().width();
+                if (!available || !$active.length) return;
+                $this[0].style.setProperty("--hero-title-max-width", available + "px");
+                $this.width(Math.min(available, Math.ceil($active.outerWidth())));
+                $this.height(Math.ceil($active.outerHeight()));
             }
 
             function syncMotion() {
@@ -55,6 +58,7 @@ $(document).ready(function($) {
 
                 entranceTimer = setTimeout(function(){
                     $this.addClass("hero-rotation-ready in");
+                    measureActiveTitle();
                     rotationTimer = setInterval(function(){
                         $active.addClass("out");
                         transitionTimer = setTimeout(function(){
