@@ -104,6 +104,14 @@
 .bnsh-editorial-enter:focus-within { animation:none; }
 }
 </style>
+<style>
+@media (prefers-reduced-motion: no-preference) {
+#professional-experience ol.list-unstyled { position:relative; }
+#professional-experience ol.list-unstyled::after { content:""; position:absolute; pointer-events:none; left:-1px; top:0; bottom:0; width:2px; background:var(--bnsh-signature); transform:scaleY(var(--timeline-progress,0)); transform-origin:top; }
+#research-timeline .site-card.bnsh-editorial-enter { animation-duration:600ms; }
+#professional-impact .site-card > p.h2 { font-variant-numeric:tabular-nums; }
+}
+</style>
 </head>
 <body data-bs-spy="scroll" data-bs-target="#site-navigation">
 <a href="#ts-content" class="visually-hidden-focusable" style="position:fixed;top:0;left:0;z-index:2000;background:#fff;color:#222;padding:12px;">Skip to main content</a>
@@ -180,6 +188,50 @@ if(typeof card.animate==="function") card.animate([{translate:"0 8px"},{translat
 });
 });
 });
+})();
+</script>
+<script>
+(function bnshTimelineProgress(){
+"use strict";
+if(!window.matchMedia || !window.IntersectionObserver) return;
+var media=matchMedia("(prefers-reduced-motion: no-preference)");
+if(!media.matches) return;
+var timeline=document.querySelector("#professional-experience ol.list-unstyled");
+var frame=0;
+function draw(){
+frame=0;
+if(!timeline || !media.matches) return;
+var rect=timeline.getBoundingClientRect();
+var progress=Math.max(0,Math.min(1,(innerHeight*.72-rect.top)/Math.max(rect.height,1)));
+timeline.style.setProperty("--timeline-progress",String(progress));
+}
+function schedule(){if(!frame) frame=requestAnimationFrame(draw);}
+if(timeline){addEventListener("scroll",schedule,{passive:true});addEventListener("resize",schedule);schedule();}
+var active=new Map();
+var observer=new IntersectionObserver(function(entries){
+entries.forEach(function(entry){
+if(!entry.isIntersecting || !media.matches) return;
+observer.unobserve(entry.target);
+var el=entry.target, original=el.textContent, match=original.match(/^(\d+)(.*)$/);
+if(!match) return;
+var target=Number(match[1]), suffix=match[2], visual=document.createElement("span"), accessible=document.createElement("span");
+accessible.className="visually-hidden";accessible.textContent=original;
+visual.setAttribute("aria-hidden","true");visual.textContent=original;
+el.replaceChildren(accessible,visual);
+var start=performance.now();
+active.set(el,{visual:visual,original:original});
+function tick(now){
+if(!active.has(el)) return;
+var p=Math.min(1,(now-start)/700);
+visual.textContent=media.matches && p<1 ? Math.round(target*(1-Math.pow(1-p,3)))+suffix : original;
+if(media.matches && p<1) requestAnimationFrame(tick);else active.delete(el);
+}
+requestAnimationFrame(tick);
+});
+},{threshold:.35});
+document.querySelectorAll("#professional-impact .site-card > p.h2").forEach(function(el){observer.observe(el);});
+function reset(){if(!media.matches){observer.disconnect();active.forEach(function(item){item.visual.textContent=item.original;});active.clear();if(timeline)timeline.style.removeProperty("--timeline-progress");}}
+if(media.addEventListener)media.addEventListener("change",reset);else if(media.addListener)media.addListener(reset);
 })();
 </script>
 </body></html>
