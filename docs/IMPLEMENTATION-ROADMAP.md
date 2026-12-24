@@ -316,3 +316,7 @@ CR-072 implementation: commits 463b5c7 and 254c808; axe-core 4.10.3 installed in
 
 
 **Final visual compliance review:** All VC-001–005 owner accepted. Source checks: 37 shared cards, two Sanskrit quotations, no duplicate IDs or missing internal anchors, responsive spacing and typography rules present, legacy hover translation removed, hero rotation markup retained, stylesheet cache vc005. Independent rendered screenshots, computed contrast and viewport testing remain outstanding; no new CI. Stable owner-accepted visual baseline.
+
+
+### CR-096 — Historical content recovery (review only)
+Status: PARTIALLY REVIEWED — RESTORATION APPROVAL PENDING. Enumerated 122 index.html commits across two API pages; inspected selected historical snapshots, not every revision. Evidence: b0613ab (2021 Day-0 philosophy and titles), 6dfe0c0 (2022 academics and Sanskrit), c8ab642 (2023 academics), cc05875 (2026 Foundations, original tagline and titles). Candidates: original philosophy heading, fuller Sanskrit meanings (retain corrected Sanskrit), secondary education subject to owner confirmation, Day-0 philosophy, historical titles and professional statements, three earlier competency descriptions. Do not restore old private contact details, template placeholders, unverified testimonials or obsolete metrics. Preserve approved visual baseline. No website changes pending explicit restoration approval.
