@@ -112,6 +112,22 @@
 #professional-impact .site-card > p.h2 { font-variant-numeric:tabular-nums; }
 }
 </style>
+<style>
+/* Mobile motion profile: short, low-amplitude, touch-friendly. */
+@media (max-width: 991.98px) and (prefers-reduced-motion: no-preference) {
+@keyframes bnshMobileEnter { from { translate:0 7px; } to { translate:0 0; } }
+.bnsh-editorial-enter, #research-timeline .site-card.bnsh-editorial-enter { animation-name:bnshMobileEnter; animation-duration:300ms; }
+#my-expertise .ts-item.expertise-enter { animation-name:bnshMobileEnter; animation-duration:300ms; animation-delay:min(var(--expertise-enter-delay,0ms),120ms); }
+#ts-hero .ts-background-image { animation:none; transform:none; translate:none; scale:none; }
+#site-navigation .navbar-collapse.collapsing { transition:height 250ms ease; }
+#site-navigation .dropdown-menu.show { animation:bnshMobileEnter 180ms ease-out both; }
+#professional-experience ol.list-unstyled::after { transition:none; }
+}
+@media (pointer:coarse) and (prefers-reduced-motion:no-preference) {
+#site-navigation button, #portfolio #project-filters button, #form-contact a.btn { transition:scale 120ms ease-out; }
+#site-navigation button:active, #portfolio #project-filters button:active, #form-contact a.btn:active { scale:.98; }
+}
+</style>
 </head>
 <body data-bs-spy="scroll" data-bs-target="#site-navigation">
 <a href="#ts-content" class="visually-hidden-focusable" style="position:fixed;top:0;left:0;z-index:2000;background:#fff;color:#222;padding:12px;">Skip to main content</a>
@@ -173,7 +189,7 @@ var observer = new IntersectionObserver(function(entries) {
 var i=0;
 entries.forEach(function(entry) {
 if (!entry.isIntersecting || !motion.matches) return;
-entry.target.style.setProperty("--editorial-delay", Math.min(i++,3)*80+"ms");
+entry.target.style.setProperty("--editorial-delay", Math.min(i++,3)*(matchMedia("(max-width: 991.98px)").matches?35:80)+"ms");
 entry.target.classList.add("bnsh-editorial-enter");
 observer.unobserve(entry.target);
 });
@@ -184,7 +200,7 @@ if(filters) filters.addEventListener("click",function(event){
 if(!event.target.closest("[data-project-filter]") || !motion.matches) return;
 requestAnimationFrame(function(){
 document.querySelectorAll("#project-grid [data-project-category]:not(.d-none) .site-card").forEach(function(card,i){
-if(typeof card.animate==="function") card.animate([{translate:"0 8px"},{translate:"0 0"}],{duration:350,delay:Math.min(i,3)*60,easing:"ease-out"});
+if(typeof card.animate==="function") card.animate([{translate:"0 8px"},{translate:"0 0"}],{duration:matchMedia("(max-width: 991.98px)").matches?220:350,delay:Math.min(i,3)*(matchMedia("(max-width: 991.98px)").matches?25:60),easing:"ease-out"});
 });
 });
 });
@@ -222,7 +238,7 @@ var start=performance.now();
 active.set(el,{visual:visual,original:original});
 function tick(now){
 if(!active.has(el)) return;
-var p=Math.min(1,(now-start)/700);
+var p=Math.min(1,(now-start)/(matchMedia("(max-width: 991.98px)").matches?450:700));
 visual.textContent=media.matches && p<1 ? Math.round(target*(1-Math.pow(1-p,3)))+suffix : original;
 if(media.matches && p<1) requestAnimationFrame(tick);else active.delete(el);
 }
