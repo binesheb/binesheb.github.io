@@ -3051,8 +3051,6 @@ a:hover { text-decoration: none; }
 #ts-content h3.ts-h4, #portfolio h4 { font-size: clamp(1.125rem, 2vw, 1.5rem); line-height: 1.35; margin-bottom: .875rem; }
 #portfolio #project-grid .ts-item { padding-bottom: 0; }
 #portfolio #project-grid .ts-item-content { height: 100%; }
-#portfolio #project-grid .ts-item, #portfolio [aria-labelledby="featured-projects-title"] .ts-item, #form-contact .border { border: 1px solid rgba(255,255,255,.22) !important; border-radius: .5rem !important; }
-#portfolio #project-grid .ts-item { padding: 1.5rem; }
 #portfolio .ts-item:hover h4, #portfolio .ts-item:hover .ts-h4, #portfolio .ts-item:hover p { transform: none; }
 #project-filters .btn { --bs-btn-color: #fff; --bs-btn-border-color: #a0a0a8; --bs-btn-hover-color: #020312; --bs-btn-hover-bg: #fff; --bs-btn-hover-border-color: #fff; }
 #project-filters .btn[aria-pressed="true"] { color: #020312; background: #fff; border-color: #fff; }
@@ -3061,3 +3059,7 @@ a:hover { text-decoration: none; }
 #ts-footer a:focus-visible, #ts-content a:focus-visible, #project-filters button:focus-visible, #site-navigation button:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 #ts-footer .border-top { border-color: rgba(255,255,255,.22) !important; }
 @media (max-width: 991.98px) { #site-navigation .dropdown-menu { flex-basis: 100%; } }
+
+/* VC-001: Shared content card treatment; icon-based expertise stays unchanged. */
+.site-card { border: 1px solid rgba(255,255,255,.22) !important; border-radius: .5rem !important; padding: 1.5rem !important; }
+@media (max-width: 767.98px) { .site-card { padding: 1rem !important; } }
