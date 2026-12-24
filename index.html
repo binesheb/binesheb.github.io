@@ -89,7 +89,22 @@
   ]
 }
 </script>
-<script defer src="/assets/js/github-projects.js"></script></head>
+<script defer src="/assets/js/github-projects.js"></script><style>
+@media (prefers-reduced-motion: no-preference) {
+@keyframes bnshEditorialEnter { from { translate: 0 16px; } to { translate: 0 0; } }
+.bnsh-editorial-enter { animation: bnshEditorialEnter 550ms cubic-bezier(.2,.7,.2,1) both; animation-delay: var(--editorial-delay,0ms); }
+#site-navigation .nav-link.active::after { animation: bnshUnderline 220ms ease-out both; transform-origin:left; }
+@keyframes bnshUnderline { from { transform:scaleX(0); } to { transform:scaleX(1); } }
+#site-navigation .dropdown-menu.show { animation: bnshEditorialEnter 180ms ease-out both; }
+#portfolio #project-filters button { transition: background-color 180ms, color 180ms, border-color 180ms; }
+@media (hover:hover) and (pointer:fine) {
+#my-expertise .icon svg { transition: transform 220ms ease-out; }
+#my-expertise .ts-item:hover .icon svg { transform:scale(1.03); }
+}
+.bnsh-editorial-enter:focus-within { animation:none; }
+}
+</style>
+</head>
 <body data-bs-spy="scroll" data-bs-target="#site-navigation">
 <a href="#ts-content" class="visually-hidden-focusable" style="position:fixed;top:0;left:0;z-index:2000;background:#fff;color:#222;padding:12px;">Skip to main content</a>
 <div class="ts-page-wrapper" id="page-top">
@@ -140,4 +155,31 @@
 <section id="form-contact" class="ts-block"><div class="container"><div class="ts-title text-center"><h2>Let’s Build Something Useful</h2><p>Have a challenging problem, an idea worth exploring or an opportunity to collaborate? Let's start a conversation.</p></div><div class="row justify-content-center mb-4"><div class="col-12 col-sm-6 col-lg-3 mb-3"><div class="site-card text-center h-100"><h3 class="h5 mb-0">Engineering &amp; Innovation</h3></div></div><div class="col-12 col-sm-6 col-lg-3 mb-3"><div class="site-card text-center h-100"><h3 class="h5 mb-0">Software &amp; Technology</h3></div></div><div class="col-12 col-sm-6 col-lg-3 mb-3"><div class="site-card text-center h-100"><h3 class="h5 mb-0">Research &amp; Collaboration</h3></div></div><div class="col-12 col-sm-6 col-lg-3 mb-3"><div class="site-card text-center h-100"><h3 class="h5 mb-0">Professional Opportunities</h3></div></div></div><div class="text-center"><a href="mailto:binesheb@outlook.in" class="btn btn-primary ts-btn-arrow">Get in touch</a><div class="mt-4 mb-3"><h3 class="h5">Find me online</h3><p class="mb-2"><a href="https://github.com/binesheb" target="_blank" rel="noopener noreferrer">GitHub — Technology &amp; open source</a></p><p class="mb-2"><a href="https://www.instagram.com/binesheb/" target="_blank" rel="noopener noreferrer">Instagram — Personal &amp; creative interests</a></p></div><p class="small mb-0">Kochi, Kerala, India</p></div></div></section>
 </main><footer id="ts-footer"><div class="container py-5"><div class="row"><div class="col-lg-6 mb-4"><img loading="lazy" decoding="async" src="assets/img/icon.png" width="64" height="64" alt="BNSH — Binesh Ellupurayil Balachandran" class="mb-3"><p class="h5">Binesh Ellupurayil Balachandran</p><p>Engineering. Technology. Design.</p><p class="small">This site reflects my professional foundation. Specific work lives in focused spaces.</p></div><div class="col-6 col-lg-3 mb-4"><h2 class="h5">Explore</h2><ul class="list-unstyled"><li class="mb-2"><a class="ts-scroll" href="#about-me">About Me</a></li><li class="mb-2"><a class="ts-scroll" href="#my-expertise">Expertise</a></li><li class="mb-2"><a class="ts-scroll" href="#my-foundations">Capabilities</a></li><li class="mb-2"><a class="ts-scroll" href="#portfolio">Projects</a></li><li class="mb-2"><a class="ts-scroll" href="#professional-experience">Experience</a></li><li class="mb-2"><a class="ts-scroll" href="#professional-impact">Achievements &amp; Impact</a></li><li class="mb-2"><a class="ts-scroll" href="#education-research">Education &amp; Research</a></li><li class="mb-2"><a class="ts-scroll" href="#form-contact">Contact</a></li></ul></div><div class="col-6 col-lg-3 mb-4"><h2 class="h5">Connect</h2><ul class="list-unstyled"><li class="mb-2"><a href="https://github.com/binesheb" target="_blank" rel="noopener noreferrer">GitHub</a></li><li class="mb-2"><a href="https://www.instagram.com/binesheb/" target="_blank" rel="noopener noreferrer">Instagram</a></li><li class="mb-2"><a href="mailto:binesheb@outlook.in">Email</a></li></ul></div></div><div class="border-top pt-3 d-flex flex-wrap justify-content-between align-items-center gap-3"><small>© 2026 Binesh Ellupurayil Balachandran.</small><a class="ts-scroll" href="#page-top">Back to top <span aria-hidden="true">↑</span></a></div></div></footer></div>
 <script defer src="assets/js/jquery-3.8.0.min.js"></script><script defer src="assets/bootstrap/5.3.9/js/bootstrap.bundle.min.js"></script><script defer src="assets/js/imagesloaded.pkgd.min.js"></script><script defer src="assets/js/isInViewport.jquery.js"></script><script defer src="assets/js/custom.js?v=cr097a"></script><script defer src="assets/js/custom.hero.js?v=1d74fe1b6401"></script>
+<script>
+(function () {
+"use strict";
+if (!window.IntersectionObserver || !window.matchMedia || !matchMedia("(prefers-reduced-motion: no-preference)").matches) return;
+var motion = matchMedia("(prefers-reduced-motion: no-preference)");
+var selectors = "#about-me .row.ts-align__vertical > div, #my-foundations .site-card, #portfolio .site-card, #professional-experience ol > li, #professional-impact .site-card, #education-research .site-card, #form-contact .site-card, #ts-footer .row > div";
+var observer = new IntersectionObserver(function(entries) {
+var i=0;
+entries.forEach(function(entry) {
+if (!entry.isIntersecting || !motion.matches) return;
+entry.target.style.setProperty("--editorial-delay", Math.min(i++,3)*80+"ms");
+entry.target.classList.add("bnsh-editorial-enter");
+observer.unobserve(entry.target);
+});
+}, {threshold:0.08});
+document.querySelectorAll(selectors).forEach(function(el){observer.observe(el);});
+var filters=document.getElementById("project-filters");
+if(filters) filters.addEventListener("click",function(event){
+if(!event.target.closest("[data-project-filter]") || !motion.matches) return;
+requestAnimationFrame(function(){
+document.querySelectorAll("#project-grid [data-project-category]:not(.d-none) .site-card").forEach(function(card,i){
+if(typeof card.animate==="function") card.animate([{translate:"0 8px"},{translate:"0 0"}],{duration:350,delay:Math.min(i,3)*60,easing:"ease-out"});
+});
+});
+});
+})();
+</script>
 </body></html>
