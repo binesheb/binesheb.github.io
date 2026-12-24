@@ -338,3 +338,7 @@ Status: VERIFIED — owner confirmed tested and working. PI-001 Beyond Engineeri
 
 ### CR-100 — Final baseline acceptance
 Status: VERIFIED — OWNER FINAL BASELINE ACCEPTED. Approved visual design frozen; future changes require explicit approval. Existing independent verification gaps and holds remain. CR-099 owner acceptance recorded in eaefa53. Baseline index blob 43a561b1cdfa250cf7b83c922685fd1f7747bbbf: unique IDs, internal anchors, all 11 rotating titles, image dimensions/alt attributes, and new-tab noopener checks passed. CR-097/097A/098/099 owner accepted. Existing holds CR-063, CR-065, CR-072, CR-083 remain; CR-094 independent live checks remain outstanding. No website or CI changes. Final owner acceptance is not independent browser, accessibility, performance or security certification. Future enhancements CR-101 onward separate from baseline.
+
+
+### CR-101 — Project case studies
+Status: IMPLEMENTED—OWNER TEST PENDING. Twelve static project pages under projects/<slug>/index.html, linked from existing cards (c295ccb). All twelve files confirmed present on main; homepage exact readback and twelve links verified. Ten case studies based on current repository README documentation with source blob references; HR/payroll and infrastructure based on owner-approved portfolio only. No independent runtime claims. Existing CSS, JS, hero and CI unchanged. Live layout and navigation verification pending. Creation batch exceeded tool-call limit after files were created; subsequent readback confirmed all twelve present.
