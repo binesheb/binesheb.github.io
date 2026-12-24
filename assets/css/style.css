@@ -3131,3 +3131,19 @@ a:hover { text-decoration: none; }
         border-color: #ff956b !important;
     }
 }
+
+/* Motion & Depth 05: sticky About portrait, bounded by its content row. */
+@supports (overflow: clip) and (position: sticky) {
+    @media (min-width: 992px) and (min-height: 600px) and (prefers-reduced-motion: no-preference) {
+        .ts-page-wrapper { overflow: clip; }
+        #about-me .row.ts-align__vertical { align-items: flex-start; }
+        #about-me .row.ts-align__vertical > .col-md-6:first-child {
+            position: sticky;
+            top: var(--section-scroll-offset, 6.5rem);
+        }
+        #about-me .row.ts-align__vertical > .col-md-6:first-child > img {
+            max-height: calc(100vh - var(--section-scroll-offset, 6.5rem) - 4rem);
+            object-fit: contain;
+        }
+    }
+}
