@@ -329,4 +329,4 @@ Status: IMPLEMENTED—OWNER TEST PENDING. Approved four editorial changes to Exp
 
 
 ### CR-097A — Dynamic hero title box
-Status: IMPLEMENTED—OWNER TEST PENDING. Removed responsive auto width/height override and overlapping grid; independently measure active title with column-width cap, wrapping and remeasure after rotation initialization. CSS 9fe1d3f, JS 996008d, HTML cache fe4b5c7. Exact source readback passed for all three. Existing 11 titles, timing, border animation and reduced-motion fallback retained. Independent browser testing of resize, wrapping and transitions pending. No CI additions.
+Status: VERIFIED — owner confirmed tested and working. Removed responsive auto width/height override and overlapping grid; independently measure active title with column-width cap, wrapping and remeasure after rotation initialization. CSS 9fe1d3f, JS 996008d, HTML cache fe4b5c7. Exact source readback passed for all three. Existing 11 titles, timing, border animation and reduced-motion fallback retained. Independent browser testing of resize, wrapping and transitions pending. No CI additions.
