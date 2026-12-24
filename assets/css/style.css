@@ -3371,3 +3371,27 @@ body { background-color: var(--bnsh-background); color: var(--bnsh-ink); }
 #ts-content .ts-item:hover .ts-link-arrow-effect { color: #252525; }
 #ts-content .ts-font-color__white { color: #181818; }
 #ts-footer { background: #f8f8f6; }
+
+/* Alpine Orange: photo-inspired accent, with a darker accessible action colour. */
+:root {
+ --bnsh-ink: #292d38;
+ --bnsh-accent: #b9470c;
+ --bnsh-signature: #f36b21;
+ --bnsh-accent-soft: #fff0e6;
+ --bs-body-color: var(--bnsh-ink);
+ --bs-primary: var(--bnsh-accent);
+ --bs-primary-rgb: 185,71,12;
+ --bs-link-color: var(--bnsh-accent);
+ --bs-link-hover-color: #963809;
+}
+#site-navigation .nav-link.active { color: var(--bnsh-accent); text-decoration-color: var(--bnsh-signature); }
+#site-navigation a:focus-visible, #site-navigation button:focus-visible { outline-color: var(--bnsh-accent); }
+#site-navigation .dropdown-item:hover, #site-navigation .dropdown-item:focus { background: var(--bnsh-accent-soft); color: var(--bnsh-accent); }
+#ts-content a:not(.btn), #ts-content .ts-link-arrow-effect:hover, #ts-content .ts-link-arrow-effect:focus, #ts-content .ts-item:hover .ts-link-arrow-effect { color: var(--bnsh-accent); }
+#ts-hero .ts-social-icons a:hover, #ts-hero .ts-social-icons a:focus-visible { color: var(--bnsh-accent); border-color: var(--bnsh-accent); }
+#ts-hero .ts-bg-primary { background-color: var(--bnsh-accent) !important; color: #fff; }
+#ts-content .btn-primary, #form-contact a.btn-primary { background-color: var(--bnsh-accent); border-color: var(--bnsh-accent); color: #fff; --bs-btn-focus-shadow-rgb: 185,71,12; --bs-btn-active-bg: #963809; --bs-btn-active-border-color: #963809; }
+#ts-content .btn-primary:hover, #ts-content .btn-primary:focus-visible, #form-contact a.btn-primary:hover { background-color: #963809; border-color: #963809; color: #fff; }
+#my-expertise .container > .row > div:nth-child(1) .ts-item-content { border-top-color: #25466b; }
+#my-expertise .container > .row > div:nth-child(2) .ts-item-content { border-top-color: #176b68; }
+#ts-content .ts-title h2::after { content: ""; display: block; width: 48px; height: 3px; border-radius: 3px; background: var(--bnsh-signature); margin: .65rem auto 0; }
