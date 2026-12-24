@@ -152,7 +152,7 @@ One change at a time. Propose evidence, requirement, rationale, approach, impact
 
 | CR-012 | SITE-A11Y-003 (related): six expertise cards hidden by default until script-driven scroll animation | APPROVED, 2026-12-23 | FIXED—UNVERIFIED | Remove only six data-animate and five data-delay attributes; unchanged content, icons and layout; verify live opacity, CI and disabled-JS behavior. |
 
-| CR-013 | SITE-PERF-005 (related): hero photo assigned and revealed through JavaScript with delayed entrance | HOLD, 2026-12-23 | HOLD—NOT IMPLEMENTED | Proposed direct CSS image reference, default visible layer, removal of photo-only animation, versioned CSS, live and disabled-JS verification. Revisit after remaining changes. |
+| CR-013 | SITE-PERF-005 (related): hero photograph JavaScript dependency | CLOSE AS SUPERSEDED, 2026-12-24 | CLOSED—SUPERSEDED | Current CSS directly assigns hero image; HTML preloads it. Existing entrance animation retained. Source rechecked; disabled-JS browser test outstanding. Owner accepted closure without further code changes. |
 
 | CR-014 | SITE-UX-002 / SITE-A11Y-003: restore expertise motion without hiding essential content | APPROVED, 2026-12-23 | FIXED—UNVERIFIED | Default visible; 15% intersection, one-time 0–500ms stagger, .6s motion with minimum opacity .75, reduced-motion fallback; verify CI/live and mobile. |
 
@@ -170,7 +170,7 @@ One change at a time. Propose evidence, requirement, rationale, approach, impact
 
 | CR-021 | SITE-A11Y-007: repetitive project link accessible names | APPROVED, 2026-12-23 | VERIFIED | Five unique aria-labels include original visible text; preserve destinations, styling and keyboard focus; verify accessibility tree, CI and live delivery. |
 
-| CR-022 | SITE-A11Y-008: no skip navigation link | HOLD, 2026-12-23 | HOLD—NOT IMPLEMENTED | Proposed keyboard-focus-only skip link to existing main content with visible focus and keyboard activation; revisit after other changes. |
+| CR-022 | SITE-A11Y-008: no skip navigation link | REJECTED, 2026-12-24 | CLOSED—REJECTED | Owner rejected keyboard-focus-only skip link; no implementation. Accessibility limitation accepted as outstanding. |
 
 | CR-023 | SITE-A11Y-009: rotating professional titles exposed as a second top-level heading | APPROVED, 2026-12-23 | VERIFIED | Retain primary name H1; use non-heading title container with existing typography classes and animation; verify accessibility tree, computed styles, title rotation, CI and live delivery. |
 
@@ -199,8 +199,9 @@ One change at a time. Propose evidence, requirement, rationale, approach, impact
 | CR-091 | Navigation and section accessibility | APPROVED, 2026-12-23 | VERIFIED | Commit 3c9ef15 adds Professional Achievements to About submenu. All ten navigation anchors verified unique; existing mobile collapse and smooth-scroll handlers retained. Exact HTML readback passed. CR-089 hero preserved. Owner confirmed tested and working on 2026-12-23; no new CI or dependencies. |
 | CR-092 | Project portfolio expansion | APPROVED, 2026-12-23 | VERIFIED | Commit a0bb08e adds CLIMORA, Universal Scanner and Windows AI Agent after public visibility and README checks; 12 project cards total. RetailLens excluded (private); OpenAudioShare excluded (404). Exact HTML readback passed. Existing categories, hero and layout preserved. Owner confirmed tested and working on 2026-12-23. No new CI or dependencies. |
 | CR-093 | Project portfolio organisation | APPROVED | VERIFIED | Commit 532b9c2 adds category counts (12 total; software 5, engineering 3, automation 3, infrastructure 1), flex card sizing and standardised status labels. Counts derived from current HTML at edit time; update when adding cards. Existing links unchanged and exact source readback passed. Owner confirmed tested and working. No new CI, dependencies or branches. |
+| CR-094 | Final website review | APPROVED | PARTIALLY REVIEWED | Source checks: unique IDs, valid anchors, 12 consistent portfolio cards, SEO metadata and loading hints. Old CV remains; independent live responsive, external-link, performance and security checks outstanding. No website changes. |
 
-**Hold queue:** CR-013 — hero photograph JavaScript dependency; CR-022 — skip to main content; CR-063 — manual animation pause/resume; CR-065 — section navigation history. Review after remaining changes.
+**Hold queue:** CR-063 — manual animation pause/resume; CR-065 — section navigation history; CR-072 — additional accessibility CI; CR-083 — approved CV upload. CR-013 superseded; CR-022 rejected.
 
 CR-001 implementation: scoped CSS in `assets/css/style.css` only; always-visible underlined labels, minimum 24px target height, visible focus, no decorative clipping or hover-dependent transforms. Dependencies: existing portfolio markup and dark section. Residual risk: physical touch-device and cross-browser coverage pending. Verification reviewer: pending. Rollback: revert this change commit. Local Chromium executable was missing its underlying binary, so local browser verification is unavailable; live deployment verification is required.
 
