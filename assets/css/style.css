@@ -3073,3 +3073,18 @@ a:hover { text-decoration: none; }
 @media (prefers-reduced-motion: reduce) {
     #ts-content .site-card, #ts-content .ts-item .icon, #ts-content .ts-item h4, #ts-content .ts-item .ts-h4, #ts-content .ts-item p, #ts-content .ts-link-arrow-effect, #ts-content .ts-link-arrow-effect::before, #ts-content .ts-link-arrow-effect span { transition: none !important; animation: none !important; }
 }
+
+/* Motion & Depth 01: progressive, scroll-linked hero background parallax. */
+@supports (animation-timeline: scroll()) and (animation-range: 0px 100px) {
+    @media (prefers-reduced-motion: no-preference) and (min-width: 768px) {
+        #ts-hero .ts-background-image {
+            animation: bnsh-hero-parallax linear both;
+            animation-timeline: scroll(root block);
+            animation-range: 0px 100vh;
+        }
+        @keyframes bnsh-hero-parallax {
+            from { transform: translateY(0); }
+            to { transform: translateY(25vh); }
+        }
+    }
+}
