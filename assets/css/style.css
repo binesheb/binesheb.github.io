@@ -3280,3 +3280,16 @@ body { background-color: var(--bnsh-obsidian); color: var(--bnsh-platinum); }
 #professional-impact .site-card > p.h2 { font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 700; line-height: 1.1; letter-spacing: -.04em; color: var(--bnsh-copper); }
 #professional-impact .site-card h3 { color: var(--bnsh-platinum); }
 #professional-impact .site-card > p:last-child { color: var(--bnsh-titanium); }
+
+/* BNSH Design System 09: premium project gallery. */
+#portfolio [aria-labelledby="featured-projects-title"] .site-card { padding: clamp(1.5rem, 4vw, 3rem) !important; border-top: 3px solid var(--bnsh-copper) !important; }
+#portfolio [aria-labelledby="featured-projects-title"] .site-card h4 { font-size: clamp(1.6rem, 3vw, 2.5rem); letter-spacing: -.035em; }
+#portfolio [aria-labelledby="featured-projects-title"] .site-card > p.small { color: var(--bnsh-copper); font-weight: 600; }
+#portfolio #project-filters button { border: 1px solid var(--bnsh-border); border-radius: 999px; padding: .55rem 1rem; background: var(--bnsh-graphite); color: var(--bnsh-platinum); }
+#portfolio #project-filters button[aria-pressed="true"] { background: var(--bnsh-copper); border-color: var(--bnsh-copper); color: var(--bnsh-obsidian); font-weight: 600; }
+#portfolio #project-grid .ts-item-body { padding: 0; }
+#portfolio #project-grid .ts-item-body > p.small { color: var(--bnsh-titanium); }
+#portfolio #project-grid .ts-item-body > p.small:nth-child(2) { color: var(--bnsh-copper); font-weight: 500; }
+#portfolio #project-grid .ts-item-body > a:last-child { margin-top: auto; align-self: flex-start; }
+#portfolio .site-card a { color: var(--bnsh-copper); }
+#portfolio .site-card a:not(.ts-link-arrow-effect) { text-decoration: underline; text-underline-offset: 3px; }
