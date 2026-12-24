@@ -342,3 +342,7 @@ Status: VERIFIED — OWNER FINAL BASELINE ACCEPTED. Approved visual design froze
 
 ### CR-101 — Project case studies
 Status: VERIFIED — owner confirmed tested and working. Twelve static project pages under projects/<slug>/index.html, linked from existing cards (c295ccb). All twelve files confirmed present on main; homepage exact readback and twelve links verified. Ten case studies based on current repository README documentation with source blob references; HR/payroll and infrastructure based on owner-approved portfolio only. No independent runtime claims. Existing CSS, JS, hero and CI unchanged. Live layout and navigation verification pending. Creation batch exceeded tool-call limit after files were created; subsequent readback confirmed all twelve present.
+
+
+### CR-102 — Personal photography showcase
+Status: APPROVED—BLOCKED ON SOURCE ASSETS. Owner approved PH-001–010 and Instagram @bnsh.studio as source. Direct profile retrieval failed; no original photographs or verified captions available. Do not publish placeholders or unverified images. Obtain owner-exported original photographs, remove sensitive metadata, optimise, add accessible responsive gallery, category filters and full-screen viewer, then link from Beyond Engineering. Preserve frozen baseline and existing CI. No public site changes until assets available.
