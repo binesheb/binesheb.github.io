@@ -326,3 +326,7 @@ Status: PARTIALLY REVIEWED — RESTORATION APPROVAL PENDING. Enumerated 122 inde
 
 ### CR-097 — Content consolidation
 Status: IMPLEMENTED—OWNER TEST PENDING. Approved four editorial changes to Expertise, About Me opening, Capabilities and Contact introductions. Commit 42ef352; exact HTML readback and identical markup verified. All other content, links, CSS, JS and CI unchanged. CR-096 restored content retained. Owner visual acceptance pending.
+
+
+### CR-097A — Dynamic hero title box
+Status: IMPLEMENTED—OWNER TEST PENDING. Removed responsive auto width/height override and overlapping grid; independently measure active title with column-width cap, wrapping and remeasure after rotation initialization. CSS 9fe1d3f, JS 996008d, HTML cache fe4b5c7. Exact source readback passed for all three. Existing 11 titles, timing, border animation and reduced-motion fallback retained. Independent browser testing of resize, wrapping and transitions pending. No CI additions.
