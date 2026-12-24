@@ -3190,3 +3190,20 @@ body { background-color: var(--bnsh-obsidian); color: var(--bnsh-platinum); }
 #ts-content .site-card h3, #ts-content .site-card h4 { letter-spacing: -.015em; }
 #about-me .col-md-6 > p { max-width: 65ch; }
 #ts-content [lang="sa"] { letter-spacing: normal; }
+
+/* BNSH Design System 03: refined navigation, retaining the original logo treatment. */
+#site-navigation {
+    background-color: #f5f5f7 !important;
+    border-bottom: 1px solid rgba(8,9,12,.12);
+    box-shadow: 0 3px 18px rgba(8,9,12,.08);
+    --bs-navbar-color: #343842;
+    --bs-navbar-hover-color: #08090c;
+    --bs-navbar-active-color: #08090c;
+}
+#site-navigation .nav-link { font-weight: 500; letter-spacing: .015em; }
+#site-navigation .nav-link.active { font-weight: 700; text-decoration: underline; text-decoration-color: #b84d25; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+#site-navigation .dropdown-menu { border: 1px solid #dedfe3; border-radius: var(--bnsh-radius); padding: .5rem; box-shadow: 0 8px 24px rgba(8,9,12,.12); }
+#site-navigation .dropdown-item { border-radius: 6px; padding: .65rem .85rem; }
+#site-navigation .dropdown-item:hover, #site-navigation .dropdown-item:focus { background-color: #eeeef1; color: #08090c; }
+#site-navigation .navbar-toggler { border: 1px solid #c7c9ce; border-radius: 8px; }
+#site-navigation a:focus-visible { outline: 2px solid #b84d25; outline-offset: 3px; }
