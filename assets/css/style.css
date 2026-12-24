@@ -1581,10 +1581,6 @@ form.ts-labels-inside-input .form-group label.focused,
     padding-bottom: 4rem;
 }
 
-.ts-item:hover .icon, .ts-item:hover h4, .ts-item:hover :where(.ts-h4):not(h4), .ts-item:hover p {
-    transform: translateY(-0.625rem);
-}
-
 .ts-item:hover .ts-link-arrow-effect {
     color: #fff;
 }
@@ -3058,7 +3054,6 @@ a:hover { text-decoration: none; }
 #ts-content [lang="sa"] { font-family: "Noto Sans Devanagari", "Nirmala UI", Mangal, "Devanagari Sangam MN", sans-serif; font-size: clamp(18px, 1.7vw, 20px); line-height: 1.8; }
 #portfolio #project-grid .ts-item { padding-bottom: 0; }
 #portfolio #project-grid .ts-item-content { height: 100%; }
-#portfolio .ts-item:hover h4, #portfolio .ts-item:hover .ts-h4, #portfolio .ts-item:hover p { transform: none; }
 #project-filters .btn { --bs-btn-color: #fff; --bs-btn-border-color: #a0a0a8; --bs-btn-hover-color: #020312; --bs-btn-hover-bg: #fff; --bs-btn-hover-border-color: #fff; }
 #project-filters .btn[aria-pressed="true"] { color: #020312; background: #fff; border-color: #fff; }
 #site-navigation .dropdown-menu { max-width: 100%; }
@@ -3074,3 +3069,13 @@ a:hover { text-decoration: none; }
 /* VC-002: Remove redundant legacy bottom spacing within expertise cards. */
 #my-expertise .ts-item { padding-bottom: 0; }
 #my-expertise .row { row-gap: 1.5rem; }
+
+/* VC-005: Stable content cards; feedback only on actionable links. */
+#ts-content .site-card { transition: border-color 200ms ease-out; }
+#ts-content .site-card:focus-within { border-color: #ff956b !important; }
+@media (hover: hover) and (pointer: fine) {
+    #ts-content .site-card:has(a:hover, button:hover) { border-color: #ff956b !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+    #ts-content .site-card, #ts-content .ts-item .icon, #ts-content .ts-item h4, #ts-content .ts-item .ts-h4, #ts-content .ts-item p, #ts-content .ts-link-arrow-effect, #ts-content .ts-link-arrow-effect::before, #ts-content .ts-link-arrow-effect span { transition: none !important; animation: none !important; }
+}
