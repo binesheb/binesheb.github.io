@@ -3318,3 +3318,26 @@ body { background-color: var(--bnsh-obsidian); color: var(--bnsh-platinum); }
 #ts-footer a { color: var(--bnsh-titanium); overflow-wrap: anywhere; }
 #ts-footer a:hover, #ts-footer a:focus-visible { color: var(--bnsh-copper); text-decoration: underline; text-underline-offset: 3px; }
 #ts-footer .border-top { border-color: var(--bnsh-border) !important; }
+
+/* BNSH Design System 12: compact screens and touch ergonomics. */
+@media (max-width: 991.98px) {
+    #site-navigation .navbar-collapse.show, #site-navigation .navbar-collapse.collapsing { max-height: 70vh; max-height: 70dvh; overflow-y: auto; }
+    #site-navigation .nav-link, #site-navigation .dropdown-item { min-height: 44px; display: flex; align-items: center; }
+    #site-navigation .navbar-toggler { min-width: 44px; min-height: 44px; }
+}
+@media (max-width: 767.98px) {
+    #ts-content { --content-section-space: 2.75rem; --content-heading-gap: 1.5rem; overflow-wrap: anywhere; }
+    #ts-content .ts-title h2 { font-size: clamp(1.65rem, 6vw, 2.4rem); }
+    #ts-content .site-card { min-width: 0; }
+    #about-me .row.ts-align__vertical > .col-md-6:first-child { margin-bottom: 1.5rem; }
+    #portfolio #project-filters button { min-height: 44px; }
+    #portfolio .site-card .ts-link-arrow-effect { max-width: 100%; white-space: normal; }
+    #ts-footer li a { display: inline-flex; align-items: center; min-height: 44px; }
+    #form-contact > .container { padding: 1.25rem; }
+    .bnsh-case-study #ts-content .ts-title h1 { font-size: clamp(2rem, 8vw, 3rem); }
+}
+@media (max-width: 359.98px) {
+    #ts-footer .row > .col-6 { width: 100%; }
+    #professional-experience ol.list-unstyled { margin-left: .25rem; }
+    #ts-hero h1 { font-size: 2rem; }
+}
