@@ -3048,7 +3048,14 @@ a:hover { text-decoration: none; }
 #ts-content > section.ts-block { padding-top: var(--content-section-space); padding-bottom: var(--content-section-space); }
 #ts-content .ts-title { margin-bottom: var(--content-heading-gap); }
 #ts-content .ts-title > p { max-width: 48rem; margin-inline: auto; }
-#ts-content h3.ts-h4, #portfolio h4 { font-size: clamp(1.125rem, 2vw, 1.5rem); line-height: 1.35; margin-bottom: .875rem; }
+/* VC-003: Content typography; hero, navigation and footer excluded. */
+#ts-content { font-size: 16px; line-height: 1.6; }
+#ts-content .ts-title h2 { font-size: clamp(24px, 3vw, 36px); line-height: 1.25; }
+#ts-content h3 { font-size: clamp(20px, 2vw, 24px); line-height: 1.35; margin-bottom: .875rem; }
+#ts-content h4, #ts-content h5 { font-size: clamp(18px, 1.7vw, 20px); line-height: 1.4; margin-bottom: .75rem; }
+#ts-content p { margin-bottom: 16px; }
+#ts-content .small, #ts-content small { font-size: 14px; }
+#ts-content [lang="sa"] { font-family: "Noto Sans Devanagari", "Nirmala UI", Mangal, "Devanagari Sangam MN", sans-serif; font-size: clamp(18px, 1.7vw, 20px); line-height: 1.8; }
 #portfolio #project-grid .ts-item { padding-bottom: 0; }
 #portfolio #project-grid .ts-item-content { height: 100%; }
 #portfolio .ts-item:hover h4, #portfolio .ts-item:hover .ts-h4, #portfolio .ts-item:hover p { transform: none; }
