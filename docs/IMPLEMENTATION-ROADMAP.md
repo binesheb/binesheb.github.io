@@ -371,3 +371,7 @@ Status: PARTIAL SOURCE AUDIT — live measurement blocked by DNS resolution in a
 | QA105-06 | Low | Gallery back link /#about-me and asset links need cross-page verification | Check all local and external links and asset sizes; confirm no broken routes | OPEN |
 
 Owner not assigned; reviewer automated source review 2026-12-24. Dependencies: reachable deployed site, browser measurements, owner approval for fixes. Residual risk: runtime accessibility, layout, security headers and performance unmeasured. No website/CI changes. Targets Lighthouse >=90 each category, LCP <=2.5s, CLS <=0.1, INP <=200ms (field p75), FCP <=1.8s, TTFB <=800ms. No release quality certification.
+
+
+### Future review — NAV-OVERLAY-001: Fixed navbar and section visibility
+Status: HOLD — retained for future owner review (2026-12-24). Current stylesheet uses --section-scroll-offset with 6.5rem fallback (104px at 16px root) in padding-top, padding-bottom and scroll-padding-top. Review whether fixed navbar obscures section headings/content during navigation and scrolling on desktop, tablet and mobile; assess excess spacing and whether offset should adapt dynamically to actual navbar height. Acceptance: headings remain visible, no unwanted spacing or overlap, existing navigation and frozen visual baseline preserved. Original CR number not established. Do not modify behavior without owner approval. No website or CI changes.
