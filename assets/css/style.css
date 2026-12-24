@@ -2,8 +2,8 @@
 Project:	    Selfer
 Version:        1.0.0
 
-Default Color   #f26c4f;
-Background Color  #020312;
+Default Color   #252525;
+Background Color  #f8f8f6;
 
 Body copy:		'Roboto', sans-serif; 14px;
 Headers:		'Roboto', sans-serif;
@@ -86,7 +86,7 @@ A. Basic Styling
 
 body {
     color: #fff;
-    background-color: #020312;
+    background-color: #f8f8f6;
     font-family: 'Roboto', sans-serif;
     font-size: 1rem;
     margin: 0;
@@ -335,11 +335,11 @@ B. Helpers
 }
 
 .ts-font-color__primary {
-    color: #f26c4f;
+    color: #252525;
 }
 
 .ts-bg-primary {
-    background-color: #f26c4f;
+    background-color: #252525;
 }
 
 .ts-column-count-2 {
@@ -761,7 +761,7 @@ B. Helpers
 -------------------------------------------*/
 
 a {
-    color: #f26c4f;
+    color: #252525;
     transition: .3s ease;
 }
 
@@ -863,7 +863,7 @@ p {
 .ts-has-talk-arrow:after {
     border-style: solid;
     border-width: .625rem .625rem 0 0;
-    border-color: #f26c4f transparent transparent transparent;
+    border-color: #252525 transparent transparent transparent;
     bottom: -0.625rem;
     content: "";
     left: 1rem;
@@ -1198,14 +1198,14 @@ blockquote h6 {
 }
 
 .btn-primary:hover, .btn-primary:focus, .btn-primary:active {
-    background-color: #f26c4f;
-    border-color: #f26c4f;
+    background-color: #252525;
+    border-color: #252525;
     box-shadow: none;
 }
 
 .btn-primary {
-    background-color: #f26c4f;
-    border-color: #f26c4f;
+    background-color: #252525;
+    border-color: #252525;
     color: #fff;
 }
 
@@ -1260,7 +1260,7 @@ blockquote h6 {
     animation-fill-mode: forwards;
     animation-duration: .4s;
     animation-timing-function: cubic-bezier(.6, .01, 0, 1);
-    background-color: #f26c4f;
+    background-color: #252525;
     bottom: 0;
     height: .125rem;
     margin: auto;
@@ -1437,7 +1437,7 @@ blockquote h6 {
 /* --Description */
 
 dl dt {
-    color: #f26c4f;
+    color: #252525;
 }
 
 dl dd {
@@ -1603,7 +1603,7 @@ form.ts-labels-inside-input .form-group label.focused,
     min-height: 24px;
     padding: .25rem .125rem;
     overflow: visible;
-    color: #ff956b;
+    color: #252525;
     text-decoration: underline;
     text-underline-offset: .2em;
 }
@@ -1623,7 +1623,7 @@ form.ts-labels-inside-input .form-group label.focused,
 }
 
 #portfolio .ts-link-arrow-effect:focus {
-    outline: 2px solid #ff956b;
+    outline: 2px solid #252525;
     outline-offset: 3px;
 }
 
@@ -1657,7 +1657,7 @@ form.ts-labels-inside-input .form-group label.focused,
 }
 
 .ts-item-header .icon .step {
-    background-color: #f26c4f;
+    background-color: #252525;
     top: 0;
     box-shadow: .125rem .1875rem .9375rem rgba(0, 0, 0, .15);
     border-radius: 50%;
@@ -1686,7 +1686,7 @@ form.ts-labels-inside-input .form-group label.focused,
 
 ul.ts-list-colored-bullets li:before {
     content: "•";
-    color: #f26c4f;
+    color: #252525;
     vertical-align: middle;
     font-size: 1.75rem;
     padding-right: .75rem;
@@ -1842,7 +1842,7 @@ body.has-loading-screen.loading-done:after {
 }
 
 .nav-link:after {
-    border-top: .1875rem solid #f26c4f;
+    border-top: .1875rem solid #252525;
     content: "";
     height: .1875rem;
     position: absolute;
@@ -1935,7 +1935,7 @@ iframe div {
 }
 
 .progress .progress-bar {
-    background-color: #f26c4f;
+    background-color: #252525;
     bottom: 0;
     height: .1875rem;
     position: absolute;
@@ -1957,7 +1957,7 @@ iframe div {
 }
 
 .ts-promo-number figure {
-    color: #f26c4f;
+    color: #252525;
     font-weight: 400;
 }
 
@@ -2045,7 +2045,7 @@ select::-ms-expand {
 .nav-tabs .nav-link.active {
     color: #191919;
     background-color: transparent;
-    border-bottom: .1875rem solid #f26c4f;
+    border-bottom: .1875rem solid #252525;
     opacity: 1;
 }
 
@@ -2119,7 +2119,7 @@ D. Plugins Styles
 }
 
 .owl-carousel .owl-dots .owl-dot.active span {
-    background-color: #f26c4f;
+    background-color: #252525;
     opacity: 1;
 }
 
@@ -2453,12 +2453,12 @@ E. Template Specific Elements
 }
 
 .ts-time-line__horizontal .ts-time-line__item.ts-time-line__milestone .ts-box {
-    background-color: #f26c4f;
+    background-color: #252525;
     color: #fff;
 }
 
 .ts-time-line__horizontal .ts-time-line__item.ts-time-line__milestone .ts-box:after {
-    border-color: #f26c4f transparent transparent transparent;
+    border-color: #252525 transparent transparent transparent;
 }
 
 .ts-time-line__horizontal .ts-time-line__item.ts-time-line__milestone h5 {
@@ -3022,14 +3022,14 @@ a:hover { text-decoration: none; }
 .navbar a:hover, .btn:hover { text-decoration: none; }
 .btn-primary {
     --bs-btn-color: #fff;
-    --bs-btn-bg: #f26c4f;
-    --bs-btn-border-color: #f26c4f;
+    --bs-btn-bg: #252525;
+    --bs-btn-border-color: #252525;
     --bs-btn-hover-color: #fff;
-    --bs-btn-hover-bg: #f26c4f;
-    --bs-btn-hover-border-color: #f26c4f;
+    --bs-btn-hover-bg: #252525;
+    --bs-btn-hover-border-color: #252525;
     --bs-btn-active-color: #fff;
-    --bs-btn-active-bg: #f26c4f;
-    --bs-btn-active-border-color: #f26c4f;
+    --bs-btn-active-bg: #252525;
+    --bs-btn-active-border-color: #252525;
     --bs-btn-focus-shadow-rgb: 242, 108, 79;
 }
 
@@ -3048,8 +3048,8 @@ a:hover { text-decoration: none; }
 #ts-content [lang="sa"] { font-family: "Noto Sans Devanagari", "Nirmala UI", Mangal, "Devanagari Sangam MN", sans-serif; font-size: clamp(18px, 1.7vw, 20px); line-height: 1.8; }
 #portfolio #project-grid .ts-item { padding-bottom: 0; }
 #portfolio #project-grid .ts-item-content { height: 100%; }
-#project-filters .btn { --bs-btn-color: #fff; --bs-btn-border-color: #a0a0a8; --bs-btn-hover-color: #020312; --bs-btn-hover-bg: #fff; --bs-btn-hover-border-color: #fff; }
-#project-filters .btn[aria-pressed="true"] { color: #020312; background: #fff; border-color: #fff; }
+#project-filters .btn { --bs-btn-color: #fff; --bs-btn-border-color: #a0a0a8; --bs-btn-hover-color: #f8f8f6; --bs-btn-hover-bg: #fff; --bs-btn-hover-border-color: #fff; }
+#project-filters .btn[aria-pressed="true"] { color: #f8f8f6; background: #fff; border-color: #fff; }
 #site-navigation .dropdown-menu { max-width: 100%; }
 #site-navigation .dropdown-item { white-space: normal; }
 #ts-footer a:focus-visible, #ts-content a:focus-visible, #project-filters button:focus-visible, #site-navigation button:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
@@ -3066,9 +3066,9 @@ a:hover { text-decoration: none; }
 
 /* VC-005: Stable content cards; feedback only on actionable links. */
 #ts-content .site-card { transition: border-color 200ms ease-out; }
-#ts-content .site-card:focus-within { border-color: #ff956b !important; }
+#ts-content .site-card:focus-within { border-color: #252525 !important; }
 @media (hover: hover) and (pointer: fine) {
-    #ts-content .site-card:has(a:hover, button:hover) { border-color: #ff956b !important; }
+    #ts-content .site-card:has(a:hover, button:hover) { border-color: #252525 !important; }
 }
 @media (prefers-reduced-motion: reduce) {
     #ts-content .site-card, #ts-content .ts-item .icon, #ts-content .ts-item h4, #ts-content .ts-item .ts-h4, #ts-content .ts-item p, #ts-content .ts-link-arrow-effect, #ts-content .ts-link-arrow-effect::before, #ts-content .ts-link-arrow-effect span { transition: none !important; animation: none !important; }
@@ -3127,8 +3127,8 @@ a:hover { text-decoration: none; }
     #ts-content #portfolio .site-card:hover,
     #ts-content #portfolio .site-card:focus-within {
         transform: translateY(-5px);
-        box-shadow: 0 12px 28px rgba(0, 0, 0, .24);
-        border-color: #ff956b !important;
+        box-shadow: 0 12px 28px rgba(0, 0, 0, .10);
+        border-color: #252525 !important;
     }
 }
 
@@ -3150,25 +3150,25 @@ a:hover { text-decoration: none; }
 
 /* BNSH Design System 01: shared palette and surface foundations. */
 :root {
-    --bnsh-obsidian: #08090c;
-    --bnsh-graphite: #171a21;
-    --bnsh-platinum: #f5f5f7;
-    --bnsh-titanium: #9299a5;
-    --bnsh-copper: #ff956b;
-    --bnsh-border: #343842;
+    --bnsh-background: #f8f8f6;
+    --bnsh-surface: #ffffff;
+    --bnsh-ink: #181818;
+    --bnsh-muted: #686868;
+    --bnsh-accent: #252525;
+    --bnsh-border: #dededa;
     --bnsh-radius: 12px;
 }
-body { background-color: var(--bnsh-obsidian); color: var(--bnsh-platinum); }
-#ts-content, #ts-footer { color: var(--bnsh-platinum); }
+body { background-color: var(--bnsh-background); color: var(--bnsh-ink); }
+#ts-content, #ts-footer { color: var(--bnsh-ink); }
 #ts-content .site-card {
-    background-color: var(--bnsh-graphite);
+    background-color: var(--bnsh-surface);
     border-color: var(--bnsh-border) !important;
     border-radius: var(--bnsh-radius) !important;
 }
-#ts-content .site-card:focus-within { border-color: var(--bnsh-copper) !important; }
+#ts-content .site-card:focus-within { border-color: var(--bnsh-accent) !important; }
 @media (hover: hover) and (pointer: fine) {
     #ts-content .site-card:has(a:hover, button:hover),
-    #ts-content #portfolio .site-card:hover { border-color: var(--bnsh-copper) !important; }
+    #ts-content #portfolio .site-card:hover { border-color: var(--bnsh-accent) !important; }
 }
 
 /* BNSH Design System 02: responsive editorial typography. */
@@ -3183,7 +3183,7 @@ body { background-color: var(--bnsh-obsidian); color: var(--bnsh-platinum); }
 #ts-content .ts-title > p {
     font-size: clamp(1rem, 1.3vw, 1.15rem);
     line-height: 1.65;
-    color: var(--bnsh-titanium);
+    color: var(--bnsh-muted);
     max-width: 60ch;
 }
 #ts-content h3, #ts-content h4 { font-weight: 600; line-height: 1.3; }
@@ -3193,28 +3193,28 @@ body { background-color: var(--bnsh-obsidian); color: var(--bnsh-platinum); }
 
 /* BNSH Design System 03: refined navigation, retaining the original logo treatment. */
 #site-navigation {
-    background-color: #f5f5f7 !important;
+    background-color: #ffffff !important;
     border-bottom: 1px solid rgba(8,9,12,.12);
     box-shadow: 0 3px 18px rgba(8,9,12,.08);
-    --bs-navbar-color: #343842;
-    --bs-navbar-hover-color: #08090c;
-    --bs-navbar-active-color: #08090c;
+    --bs-navbar-color: #686868;
+    --bs-navbar-hover-color: #181818;
+    --bs-navbar-active-color: #181818;
 }
 #site-navigation .nav-link { font-weight: 500; letter-spacing: .015em; }
-#site-navigation .nav-link.active { font-weight: 700; text-decoration: underline; text-decoration-color: #b84d25; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+#site-navigation .nav-link.active { font-weight: 700; text-decoration: underline; text-decoration-color: #252525; text-decoration-thickness: 2px; text-underline-offset: 6px; }
 #site-navigation .dropdown-menu { border: 1px solid #dedfe3; border-radius: var(--bnsh-radius); padding: .5rem; box-shadow: 0 8px 24px rgba(8,9,12,.12); }
 #site-navigation .dropdown-item { border-radius: 6px; padding: .65rem .85rem; }
-#site-navigation .dropdown-item:hover, #site-navigation .dropdown-item:focus { background-color: #eeeef1; color: #08090c; }
+#site-navigation .dropdown-item:hover, #site-navigation .dropdown-item:focus { background-color: #f8f8f6; color: #181818; }
 #site-navigation .navbar-toggler { border: 1px solid #c7c9ce; border-radius: 8px; }
-#site-navigation a:focus-visible { outline: 2px solid #b84d25; outline-offset: 3px; }
+#site-navigation a:focus-visible { outline: 2px solid #252525; outline-offset: 3px; }
 
 /* BNSH Design System 04: cinematic hero with readable editorial typography. */
-#ts-hero { background-color: #f5f5f7; }
+#ts-hero { background-color: #f8f8f6; }
 /* Hero photograph is displayed without a full-image overlay. */
-#ts-hero h1 { font-size: clamp(2.5rem, 5.5vw, 5rem); line-height: 1.04; font-weight: 700; letter-spacing: -.045em; max-width: 15ch; overflow-wrap: anywhere; color: var(--bnsh-obsidian) !important; }
-#ts-hero h1 + p.h3 { font-size: clamp(1.05rem, 1.65vw, 1.4rem); line-height: 1.55; max-width: 38ch; color: #343842 !important; }
-#ts-hero .ts-social-icons a { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 1px solid #bfc2c9; border-radius: 50%; background: #f5f5f7; color: #171a21; }
-#ts-hero .ts-social-icons a:hover, #ts-hero .ts-social-icons a:focus-visible { color: #a43b16; border-color: #a43b16; }
+#ts-hero h1 { font-size: clamp(2.5rem, 5.5vw, 5rem); line-height: 1.04; font-weight: 700; letter-spacing: -.045em; max-width: 15ch; overflow-wrap: anywhere; color: var(--bnsh-ink) !important; }
+#ts-hero h1 + p.h3 { font-size: clamp(1.05rem, 1.65vw, 1.4rem); line-height: 1.55; max-width: 38ch; color: #252525 !important; }
+#ts-hero .ts-social-icons a { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 1px solid #bfc2c9; border-radius: 50%; background: #ffffff; color: #181818; }
+#ts-hero .ts-social-icons a:hover, #ts-hero .ts-social-icons a:focus-visible { color: #252525; border-color: #252525; }
 #ts-hero .ts-btn-effect .ts-visible, #ts-hero .ts-btn-effect .ts-hidden { border-radius: 50% !important; }
 @media (max-width: 767.98px) {
     #ts-hero h1 { font-size: clamp(2.15rem, 8vw, 3.5rem); }
@@ -3223,19 +3223,19 @@ body { background-color: var(--bnsh-obsidian); color: var(--bnsh-platinum); }
 /* BNSH Design System 05: editorial About Me profile. */
 #about-me .row.ts-align__vertical > .col-md-6:first-child > img {
     display: block; width: 100%; border-radius: var(--bnsh-radius);
-    border: 1px solid var(--bnsh-border); box-shadow: 0 12px 32px rgba(0,0,0,.2);
+    border: 1px solid var(--bnsh-border); box-shadow: 0 12px 32px rgba(0,0,0,.08);
 }
 #about-me .row.ts-align__vertical > .col-md-6:nth-child(2) > p:first-of-type {
     font-size: clamp(1.15rem, 2vw, 1.45rem); line-height: 1.55; font-weight: 500;
-    color: var(--bnsh-platinum); border-left: 3px solid var(--bnsh-copper); padding-left: 1rem;
+    color: var(--bnsh-ink); border-left: 3px solid var(--bnsh-accent); padding-left: 1rem;
 }
 #about-me .row.ts-align__vertical > .col-md-6:nth-child(2) > .border-top {
-    background: var(--bnsh-graphite); border: 1px solid var(--bnsh-border) !important;
+    background: var(--bnsh-surface); border: 1px solid var(--bnsh-border) !important;
     border-radius: var(--bnsh-radius); padding: 1.25rem !important;
 }
 #about-me .row.ts-align__vertical > .col-md-6:nth-child(2) > .border-top p:last-child { margin-bottom: 0; }
 #about-me dl { column-count: 1; margin-top: 1.5rem; overflow-wrap: anywhere; }
-#about-me dl dt { color: var(--bnsh-titanium); font-size: .85rem; }
+#about-me dl dt { color: var(--bnsh-muted); font-size: .85rem; }
 #about-me dl dd { margin-bottom: .85rem; }
 #about-me .ts-btn-effect { display: inline-block; margin-bottom: .75rem; }
 @media (min-width: 992px) { #about-me .row.ts-align__vertical > .col-md-6:nth-child(2) { padding-left: clamp(1.5rem, 3vw, 3rem); } }
@@ -3244,11 +3244,11 @@ body { background-color: var(--bnsh-obsidian); color: var(--bnsh-platinum); }
 #my-expertise .container > .row { display: grid; grid-template-columns: minmax(0,1fr); gap: 1rem; margin-inline: 0; }
 #my-expertise .container > .row > div { width: auto; max-width: none; min-width: 0; padding: 0; }
 #my-expertise .ts-item { height: 100%; margin: 0; text-align: left; }
-#my-expertise .ts-item-content { height: 100%; padding: clamp(1.25rem, 3vw, 2rem); background: var(--bnsh-graphite); border: 1px solid var(--bnsh-border); border-radius: var(--bnsh-radius); }
+#my-expertise .ts-item-content { height: 100%; padding: clamp(1.25rem, 3vw, 2rem); background: var(--bnsh-surface); border: 1px solid var(--bnsh-border); border-radius: var(--bnsh-radius); }
 #my-expertise .ts-item-header .icon { margin: 0 0 1.25rem; }
 #my-expertise .ts-item-body { padding: 0; }
-#my-expertise .ts-item-body p { color: var(--bnsh-titanium); }
-#my-expertise .container > .row > div:nth-child(-n+2) .ts-item-content { border-top: 2px solid var(--bnsh-copper); }
+#my-expertise .ts-item-body p { color: var(--bnsh-muted); }
+#my-expertise .container > .row > div:nth-child(-n+2) .ts-item-content { border-top: 2px solid var(--bnsh-accent); }
 @media (min-width: 576px) { #my-expertise .container > .row { grid-template-columns: repeat(2,minmax(0,1fr)); } }
 @media (min-width: 992px) {
     #my-expertise .container > .row { grid-template-columns: repeat(4,minmax(0,1fr)); }
@@ -3257,62 +3257,62 @@ body { background-color: var(--bnsh-obsidian); color: var(--bnsh-platinum); }
 
 /* BNSH Design System 07: professional experience timeline. */
 #professional-experience ol.list-unstyled { border-color: var(--bnsh-border) !important; margin-left: .5rem; padding-left: clamp(1.5rem, 4vw, 2.75rem) !important; }
-#professional-experience ol.list-unstyled > li { position: relative; background: var(--bnsh-graphite); border: 1px solid var(--bnsh-border); border-radius: var(--bnsh-radius); padding: clamp(1rem, 3vw, 1.75rem); }
-#professional-experience ol.list-unstyled > li::before { content: ""; position: absolute; top: 1.75rem; left: calc(-1 * clamp(1.5rem, 4vw, 2.75rem) - 7px); width: 12px; height: 12px; border-radius: 50%; background: var(--bnsh-titanium); border: 2px solid var(--bnsh-obsidian); }
-#professional-experience ol.list-unstyled > li:first-child::before { background: var(--bnsh-copper); }
-#professional-experience ol.list-unstyled > li:first-child { border-color: var(--bnsh-copper); }
-#professional-experience li h3 { color: var(--bnsh-platinum); margin-bottom: .65rem; }
-#professional-experience li p { color: var(--bnsh-titanium); }
-#professional-experience li p strong { color: var(--bnsh-platinum); }
+#professional-experience ol.list-unstyled > li { position: relative; background: var(--bnsh-surface); border: 1px solid var(--bnsh-border); border-radius: var(--bnsh-radius); padding: clamp(1rem, 3vw, 1.75rem); }
+#professional-experience ol.list-unstyled > li::before { content: ""; position: absolute; top: 1.75rem; left: calc(-1 * clamp(1.5rem, 4vw, 2.75rem) - 7px); width: 12px; height: 12px; border-radius: 50%; background: var(--bnsh-muted); border: 2px solid var(--bnsh-background); }
+#professional-experience ol.list-unstyled > li:first-child::before { background: var(--bnsh-accent); }
+#professional-experience ol.list-unstyled > li:first-child { border-color: var(--bnsh-accent); }
+#professional-experience li h3 { color: var(--bnsh-ink); margin-bottom: .65rem; }
+#professional-experience li p { color: var(--bnsh-muted); }
+#professional-experience li p strong { color: var(--bnsh-ink); }
 #professional-experience li p:last-child { margin-bottom: 0; }
 
 /* BNSH Design System 08: research and impact showcase. */
 #education-research .site-card p:last-child { margin-bottom: 0; }
-#education-research article.site-card > p.small:first-child { color: var(--bnsh-copper); font-weight: 600; letter-spacing: .035em; }
-#education-research article.site-card h4 { font-size: clamp(1.1rem, 1.8vw, 1.35rem); color: var(--bnsh-platinum); }
-#education-research .site-card a { color: var(--bnsh-copper); text-decoration: underline; text-underline-offset: 3px; }
-#research-timeline .site-card { border-left: 3px solid var(--bnsh-copper) !important; }
-#education-research blockquote { background: var(--bnsh-graphite); border: 1px solid var(--bnsh-border); border-radius: var(--bnsh-radius); padding: clamp(1rem, 3vw, 2rem); height: 100%; }
-#professional-impact .site-card > p.h2 { font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 700; line-height: 1.1; letter-spacing: -.04em; color: var(--bnsh-copper); }
-#professional-impact .site-card h3 { color: var(--bnsh-platinum); }
-#professional-impact .site-card > p:last-child { color: var(--bnsh-titanium); }
+#education-research article.site-card > p.small:first-child { color: var(--bnsh-accent); font-weight: 600; letter-spacing: .035em; }
+#education-research article.site-card h4 { font-size: clamp(1.1rem, 1.8vw, 1.35rem); color: var(--bnsh-ink); }
+#education-research .site-card a { color: var(--bnsh-accent); text-decoration: underline; text-underline-offset: 3px; }
+#research-timeline .site-card { border-left: 3px solid var(--bnsh-accent) !important; }
+#education-research blockquote { background: var(--bnsh-surface); border: 1px solid var(--bnsh-border); border-radius: var(--bnsh-radius); padding: clamp(1rem, 3vw, 2rem); height: 100%; }
+#professional-impact .site-card > p.h2 { font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 700; line-height: 1.1; letter-spacing: -.04em; color: var(--bnsh-accent); }
+#professional-impact .site-card h3 { color: var(--bnsh-ink); }
+#professional-impact .site-card > p:last-child { color: var(--bnsh-muted); }
 
 /* BNSH Design System 09: premium project gallery. */
-#portfolio [aria-labelledby="featured-projects-title"] .site-card { padding: clamp(1.5rem, 4vw, 3rem) !important; border-top: 3px solid var(--bnsh-copper) !important; }
+#portfolio [aria-labelledby="featured-projects-title"] .site-card { padding: clamp(1.5rem, 4vw, 3rem) !important; border-top: 3px solid var(--bnsh-accent) !important; }
 #portfolio [aria-labelledby="featured-projects-title"] .site-card h4 { font-size: clamp(1.6rem, 3vw, 2.5rem); letter-spacing: -.035em; }
-#portfolio [aria-labelledby="featured-projects-title"] .site-card > p.small { color: var(--bnsh-copper); font-weight: 600; }
-#portfolio #project-filters button { border: 1px solid var(--bnsh-border); border-radius: 999px; padding: .55rem 1rem; background: var(--bnsh-graphite); color: var(--bnsh-platinum); }
-#portfolio #project-filters button[aria-pressed="true"] { background: var(--bnsh-copper); border-color: var(--bnsh-copper); color: var(--bnsh-obsidian); font-weight: 600; }
+#portfolio [aria-labelledby="featured-projects-title"] .site-card > p.small { color: var(--bnsh-accent); font-weight: 600; }
+#portfolio #project-filters button { border: 1px solid var(--bnsh-border); border-radius: 999px; padding: .55rem 1rem; background: var(--bnsh-surface); color: var(--bnsh-ink); }
+#portfolio #project-filters button[aria-pressed="true"] { background: var(--bnsh-accent); border-color: var(--bnsh-accent); color: var(--bnsh-background); font-weight: 600; }
 #portfolio #project-grid .ts-item-body { padding: 0; }
-#portfolio #project-grid .ts-item-body > p.small { color: var(--bnsh-titanium); }
-#portfolio #project-grid .ts-item-body > p.small:nth-child(2) { color: var(--bnsh-copper); font-weight: 500; }
+#portfolio #project-grid .ts-item-body > p.small { color: var(--bnsh-muted); }
+#portfolio #project-grid .ts-item-body > p.small:nth-child(2) { color: var(--bnsh-accent); font-weight: 500; }
 #portfolio #project-grid .ts-item-body > a:last-child { margin-top: auto; align-self: flex-start; }
-#portfolio .site-card a { color: var(--bnsh-copper); }
+#portfolio .site-card a { color: var(--bnsh-accent); }
 #portfolio .site-card a:not(.ts-link-arrow-effect) { text-decoration: underline; text-underline-offset: 3px; }
 
 /* BNSH Design System 10: shared project case study presentation. */
 .bnsh-case-study #ts-content > section > .container { max-width: 900px; }
 .bnsh-case-study #ts-content .ts-title h1 { font-size: clamp(2.5rem, 6vw, 4.75rem); line-height: 1.08; letter-spacing: -.045em; font-weight: 700; overflow-wrap: anywhere; }
-.bnsh-case-study #ts-content .ts-title > p { color: var(--bnsh-titanium); font-size: clamp(1.1rem, 2vw, 1.35rem); }
+.bnsh-case-study #ts-content .ts-title > p { color: var(--bnsh-muted); font-size: clamp(1.1rem, 2vw, 1.35rem); }
 .bnsh-case-study #ts-content .site-card { padding: clamp(1.25rem, 4vw, 3rem) !important; overflow-wrap: anywhere; }
-.bnsh-case-study #ts-content .site-card > h2 { margin-top: 2rem; padding-top: 1.25rem; border-top: 1px solid var(--bnsh-border); color: var(--bnsh-platinum); }
+.bnsh-case-study #ts-content .site-card > h2 { margin-top: 2rem; padding-top: 1.25rem; border-top: 1px solid var(--bnsh-border); color: var(--bnsh-ink); }
 .bnsh-case-study #ts-content .site-card > h2:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
-.bnsh-case-study #ts-content a { color: var(--bnsh-copper); text-decoration: underline; text-underline-offset: 3px; }
-.bnsh-case-study #ts-content .site-card > p.small:last-child { color: var(--bnsh-titanium); border-top: 1px solid var(--bnsh-border); padding-top: 1rem; margin-bottom: 0; }
+.bnsh-case-study #ts-content a { color: var(--bnsh-accent); text-decoration: underline; text-underline-offset: 3px; }
+.bnsh-case-study #ts-content .site-card > p.small:last-child { color: var(--bnsh-muted); border-top: 1px solid var(--bnsh-border); padding-top: 1rem; margin-bottom: 0; }
 
 /* BNSH Design System 11: contact and shared footer. */
-#form-contact > .container { background: var(--bnsh-graphite); border: 1px solid var(--bnsh-border); border-radius: var(--bnsh-radius); padding: clamp(1.25rem, 5vw, 4rem); width: calc(100% - 2rem); }
+#form-contact > .container { background: var(--bnsh-surface); border: 1px solid var(--bnsh-border); border-radius: var(--bnsh-radius); padding: clamp(1.25rem, 5vw, 4rem); width: calc(100% - 2rem); }
 #form-contact .ts-title h2 { max-width: 18ch; margin-inline: auto; }
 #form-contact .ts-title p { margin-inline: auto; }
-#form-contact .site-card { background: var(--bnsh-obsidian); }
-#form-contact a.btn-primary { background: var(--bnsh-copper); border-color: var(--bnsh-copper); color: var(--bnsh-obsidian); border-radius: 999px; font-weight: 600; padding: .85rem 1.5rem; }
-#form-contact a:not(.btn) { color: var(--bnsh-copper); text-decoration: underline; text-underline-offset: 3px; }
-#ts-footer { background: var(--bnsh-obsidian); border-top: 1px solid var(--bnsh-border); }
+#form-contact .site-card { background: var(--bnsh-background); }
+#form-contact a.btn-primary { background: var(--bnsh-accent); border-color: var(--bnsh-accent); color: var(--bnsh-background); border-radius: 999px; font-weight: 600; padding: .85rem 1.5rem; }
+#form-contact a:not(.btn) { color: var(--bnsh-accent); text-decoration: underline; text-underline-offset: 3px; }
+#ts-footer { background: var(--bnsh-background); border-top: 1px solid var(--bnsh-border); }
 #ts-footer .row > div:first-child > p.h5 { font-size: clamp(1.35rem, 2.5vw, 2rem); font-weight: 700; letter-spacing: -.025em; }
-#ts-footer .row > div:first-child > p.small, #ts-footer small { color: var(--bnsh-titanium); }
-#ts-footer h2 { color: var(--bnsh-platinum); font-weight: 600; }
-#ts-footer a { color: var(--bnsh-titanium); overflow-wrap: anywhere; }
-#ts-footer a:hover, #ts-footer a:focus-visible { color: var(--bnsh-copper); text-decoration: underline; text-underline-offset: 3px; }
+#ts-footer .row > div:first-child > p.small, #ts-footer small { color: var(--bnsh-muted); }
+#ts-footer h2 { color: var(--bnsh-ink); font-weight: 600; }
+#ts-footer a { color: var(--bnsh-muted); overflow-wrap: anywhere; }
+#ts-footer a:hover, #ts-footer a:focus-visible { color: var(--bnsh-accent); text-decoration: underline; text-underline-offset: 3px; }
 #ts-footer .border-top { border-color: var(--bnsh-border) !important; }
 
 /* BNSH Design System 12: compact screens and touch ergonomics. */
@@ -3339,9 +3339,9 @@ body { background-color: var(--bnsh-obsidian); color: var(--bnsh-platinum); }
 }
 
 /* BNSH Design System 13: accessible contrast, focus and motion safeguards. */
-#ts-content .btn-primary { --bs-btn-color: var(--bnsh-obsidian); --bs-btn-bg: var(--bnsh-copper); --bs-btn-border-color: var(--bnsh-copper); --bs-btn-hover-color: var(--bnsh-obsidian); --bs-btn-hover-bg: #ffb092; --bs-btn-hover-border-color: #ffb092; --bs-btn-active-color: var(--bnsh-obsidian); --bs-btn-active-bg: #ffb092; --bs-btn-active-border-color: #ffb092; }
-#ts-content a:focus-visible, #ts-content button:focus-visible, #ts-footer a:focus-visible { outline: 2px solid var(--bnsh-copper); outline-offset: 4px; }
-#site-navigation button:focus-visible { outline: 2px solid #a43b16; outline-offset: 3px; }
+#ts-content .btn-primary { --bs-btn-color: var(--bnsh-background); --bs-btn-bg: var(--bnsh-accent); --bs-btn-border-color: var(--bnsh-accent); --bs-btn-hover-color: var(--bnsh-background); --bs-btn-hover-bg: #444444; --bs-btn-hover-border-color: #444444; --bs-btn-active-color: var(--bnsh-background); --bs-btn-active-bg: #444444; --bs-btn-active-border-color: #444444; }
+#ts-content a:focus-visible, #ts-content button:focus-visible, #ts-footer a:focus-visible { outline: 2px solid var(--bnsh-accent); outline-offset: 4px; }
+#site-navigation button:focus-visible { outline: 2px solid #252525; outline-offset: 3px; }
 #ts-content .ts-title:focus-within { animation: none; opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto !important; }
@@ -3354,3 +3354,20 @@ body { background-color: var(--bnsh-obsidian); color: var(--bnsh-platinum); }
 
 /* Preserve original hero photograph; text contrast is localized to glyphs. */
 #ts-hero h1, #ts-hero h1 + p.h3, #ts-hero .ts-bubble-border { text-shadow: 0 0 8px rgba(255,255,255,.9), 0 0 2px #fff; }
+
+/* Alpine White: light editorial surfaces and explicit foreground roles. */
+:root { color-scheme: light; --bs-body-color: #181818; --bs-body-bg: #f8f8f6; --bs-primary: #252525; --bs-primary-rgb: 37,37,37; --bs-link-color: #252525; --bs-link-hover-color: #444444; }
+#ts-content > section.ts-block:nth-of-type(even) { background-color: #fff; }
+#ts-content .site-card, #my-expertise .ts-item-content, #professional-experience ol.list-unstyled > li { box-shadow: 0 4px 18px rgba(0,0,0,.045); }
+#ts-content a:not(.btn), #ts-content .ts-link-arrow-effect:hover, #ts-content .ts-link-arrow-effect:focus { color: #252525; }
+#ts-hero .ts-bubble-border { color: #252525 !important; }
+#ts-hero .ts-social-icons a { background: #fff; color: #181818; }
+#ts-content .btn-primary, #form-contact a.btn-primary { color: #fff; background-color: #252525; border-color: #252525; --bs-btn-color: #fff; --bs-btn-hover-color: #fff; --bs-btn-active-color: #fff; --bs-btn-focus-shadow-rgb: 37,37,37; }
+#ts-content .btn-primary:hover, #ts-content .btn-primary:focus-visible, #form-contact a.btn-primary:hover { color: #fff; background-color: #444; border-color: #444; }
+#portfolio #project-filters button[aria-pressed="true"] { color: #fff; }
+#portfolio #project-filters button:not([aria-pressed="true"]):hover { color: #181818; background: #ededeb; }
+#ts-content #form-contact .site-card { background: #f8f8f6; }
+#ts-content .border-top, #ts-content .border-start, #ts-footer .border-top { border-color: #dededa !important; }
+#ts-content .ts-item:hover .ts-link-arrow-effect { color: #252525; }
+#ts-content .ts-font-color__white { color: #181818; }
+#ts-footer { background: #f8f8f6; }
