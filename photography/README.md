@@ -1,0 +1,3 @@
+ # Photography publishing
+
+Only owner-approved original photographs. Before uploading, export metadata-free WebP/JPEG derivatives (thumbnail and larger view), verify GPS/EXIF removal and dimensions, and retain originals privately. Use images/filename.webp paths. Manifest is an array of objects with src, thumb, width, height (thumbnail dimensions), title, alt, category (Travel, Nature, Architecture, Street, Other), optional location and camera. Do not publish precise private locations or unapproved images. Empty manifest intentionally displays a collection preparation message. Test filtering, keyboard arrows, Escape, focus return and mobile layout with actual images before linking from homepage.
