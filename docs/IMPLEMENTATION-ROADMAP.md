@@ -356,3 +356,18 @@ Status: OWNER TEST PASSED — timeline accepted; dedicated research page and exp
 
 ### CR-104 — Dynamic GitHub project metadata
 Status: OWNER ACCEPTED — all seven browser acceptance checks passed per owner; independent cache and failure-path testing remains outstanding. GH-001–012 approved. Added isolated assets/js/github-projects.js (805dcc1), public unauthenticated API, stars/forks, latest stable release, repository updated date, archived indication, 24-hour localStorage cache, stale fallback, rate-limit cooldown and viewport-triggered loading. Static content remains on failure; no credentials, new CI or dependencies. Homepage ten metadata nodes (02d56d6) and ten case study pages each one node verified by readback. Initial batch tool limit interrupted final page; resumed and verified Windows AI Agent (9b4831c). Syntax checked; browser/API/cache behavior not independently tested. Public API requests disclose visitor IP to GitHub; latest endpoint excludes prereleases. Existing CSS unchanged; metadata may increase card height.
+
+
+### CR-105 — Quality audit (2026-12-24)
+Status: PARTIAL SOURCE AUDIT — live measurement blocked by DNS resolution in audit runtime. Owner approved QA-001–016, audit first, no CI or visual changes. Homepage blob f63ffd95c5099b28f8c647d6a2bb746410e7b59c: zero duplicate IDs/missing fragment targets, 9/9 img alt and dimensions, 7/7 external scripts deferred, canonical/social/JSON-LD present, hero preload, no unsafe target blank links. Source checks are not WCAG certification or measured performance. QA-001–006, 011, 013–014 live/manual checks pending; QA-007–010 and 012 partial source checks; QA-015 tracker below; QA-016 no website edits. Owner CR-104 acceptance is not independent failure-path evidence.
+
+| ID | Severity | Evidence | Remediation / acceptance | Status |
+|---|---|---|---|---|
+| QA105-01 | Medium | github-projects.js reveals hidden metadata after async fetch; potential layout shift | Measure CLS on cold cache; if above 0.1, approve layout reservation or alternative placement; repeat mobile/desktop test | OPEN, impact unmeasured |
+| QA105-02 | Medium | AbortSignal.timeout called without feature detection | Test supported browsers; propose AbortController fallback if required; simulate timeout and confirm static fallback | OPEN |
+| QA105-03 | Medium | GitHub API calls may run concurrently; fixed one-hour cooldown only after 403/429; no Retry-After handling | Mock rate limit, timeout, offline and stale cache; consider bounded concurrency and response-aware cooldown; verify no repeated requests during cooldown | OPEN |
+| QA105-04 | Medium | Live DNS lookup failed; no Lighthouse or header evidence | Obtain desktop/mobile Lighthouse reports and response headers; record LCP, CLS, FCP, TTFB and INP field data if available; no invented scores | BLOCKED |
+| QA105-05 | Medium | WCAG keyboard/contrast/browser checks not executed | Manual keyboard and contrast checks plus automated accessibility scan; record findings, not certification | OPEN |
+| QA105-06 | Low | Gallery back link /#about-me and asset links need cross-page verification | Check all local and external links and asset sizes; confirm no broken routes | OPEN |
+
+Owner not assigned; reviewer automated source review 2026-12-24. Dependencies: reachable deployed site, browser measurements, owner approval for fixes. Residual risk: runtime accessibility, layout, security headers and performance unmeasured. No website/CI changes. Targets Lighthouse >=90 each category, LCP <=2.5s, CLS <=0.1, INP <=200ms (field p75), FCP <=1.8s, TTFB <=800ms. No release quality certification.
