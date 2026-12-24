@@ -3223,3 +3223,23 @@ body { background-color: var(--bnsh-obsidian); color: var(--bnsh-platinum); }
     #ts-hero .ts-background::after { background: linear-gradient(90deg, rgba(245,245,247,.92), rgba(245,245,247,.78)); }
     #ts-hero h1 { font-size: clamp(2.15rem, 8vw, 3.5rem); }
 }
+
+/* BNSH Design System 05: editorial About Me profile. */
+#about-me .row.ts-align__vertical > .col-md-6:first-child > img {
+    display: block; width: 100%; border-radius: var(--bnsh-radius);
+    border: 1px solid var(--bnsh-border); box-shadow: 0 12px 32px rgba(0,0,0,.2);
+}
+#about-me .row.ts-align__vertical > .col-md-6:nth-child(2) > p:first-of-type {
+    font-size: clamp(1.15rem, 2vw, 1.45rem); line-height: 1.55; font-weight: 500;
+    color: var(--bnsh-platinum); border-left: 3px solid var(--bnsh-copper); padding-left: 1rem;
+}
+#about-me .row.ts-align__vertical > .col-md-6:nth-child(2) > .border-top {
+    background: var(--bnsh-graphite); border: 1px solid var(--bnsh-border) !important;
+    border-radius: var(--bnsh-radius); padding: 1.25rem !important;
+}
+#about-me .row.ts-align__vertical > .col-md-6:nth-child(2) > .border-top p:last-child { margin-bottom: 0; }
+#about-me dl { column-count: 1; margin-top: 1.5rem; overflow-wrap: anywhere; }
+#about-me dl dt { color: var(--bnsh-titanium); font-size: .85rem; }
+#about-me dl dd { margin-bottom: .85rem; }
+#about-me .ts-btn-effect { display: inline-block; margin-bottom: .75rem; }
+@media (min-width: 992px) { #about-me .row.ts-align__vertical > .col-md-6:nth-child(2) { padding-left: clamp(1.5rem, 3vw, 3rem); } }
