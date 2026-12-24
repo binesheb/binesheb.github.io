@@ -3243,3 +3243,18 @@ body { background-color: var(--bnsh-obsidian); color: var(--bnsh-platinum); }
 #about-me dl dd { margin-bottom: .85rem; }
 #about-me .ts-btn-effect { display: inline-block; margin-bottom: .75rem; }
 @media (min-width: 992px) { #about-me .row.ts-align__vertical > .col-md-6:nth-child(2) { padding-left: clamp(1.5rem, 3vw, 3rem); } }
+
+/* BNSH Design System 06: responsive asymmetric expertise bento. */
+#my-expertise .container > .row { display: grid; grid-template-columns: minmax(0,1fr); gap: 1rem; margin-inline: 0; }
+#my-expertise .container > .row > div { width: auto; max-width: none; min-width: 0; padding: 0; }
+#my-expertise .ts-item { height: 100%; margin: 0; text-align: left; }
+#my-expertise .ts-item-content { height: 100%; padding: clamp(1.25rem, 3vw, 2rem); background: var(--bnsh-graphite); border: 1px solid var(--bnsh-border); border-radius: var(--bnsh-radius); }
+#my-expertise .ts-item-header .icon { margin: 0 0 1.25rem; }
+#my-expertise .ts-item-body { padding: 0; }
+#my-expertise .ts-item-body p { color: var(--bnsh-titanium); }
+#my-expertise .container > .row > div:nth-child(-n+2) .ts-item-content { border-top: 2px solid var(--bnsh-copper); }
+@media (min-width: 576px) { #my-expertise .container > .row { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@media (min-width: 992px) {
+    #my-expertise .container > .row { grid-template-columns: repeat(4,minmax(0,1fr)); }
+    #my-expertise .container > .row > div:nth-child(-n+2) { grid-column: span 2; }
+}
