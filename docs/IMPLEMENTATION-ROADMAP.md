@@ -302,3 +302,14 @@ CR-071 verification (2026-12-23): original run 51349777761 failed mobile aria-ex
 
 
 CR-072 implementation: commits 463b5c7 and 254c808; axe-core 4.10.3 installed in runner temporary directory with lifecycle scripts disabled. Four reduced-motion browser states audited; JSON reports in CI logs; serious/critical findings fail the gate. Manual accessibility and normal-motion visual checks remain necessary. CI evidence pending. Rollback: revert both implementation commits. Holds unchanged.
+
+
+### Visual compliance tracker
+
+| ID | Finding | Status | Implementation and verification |
+|---|---|---|---|
+| VC-001 | Inconsistent content card treatment | IMPLEMENTED—OWNER TEST PENDING | CSS 6e1ea24 and HTML 35cd4e2 apply shared site-card to 34 cards; 1px white 22% border, 8px radius, 1.5rem padding desktop and 1rem mobile, existing grid and alignment retained. Exact source readback, unchanged text and links verified. Live visual test outstanding. No CI or dependencies. |
+| VC-002 | Excessive spacing risk | OPEN | Review rendered section rhythm. |
+| VC-003 | Heading overrides | OPEN | Review computed typography. |
+| VC-004 | Education column balance | OPEN | Review restored shlokas in rendered layout. |
+| VC-005 | Animation inconsistency | OPEN | Review intentional interaction differences. |
