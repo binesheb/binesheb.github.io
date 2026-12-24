@@ -3269,3 +3269,14 @@ body { background-color: var(--bnsh-obsidian); color: var(--bnsh-platinum); }
 #professional-experience li p { color: var(--bnsh-titanium); }
 #professional-experience li p strong { color: var(--bnsh-platinum); }
 #professional-experience li p:last-child { margin-bottom: 0; }
+
+/* BNSH Design System 08: research and impact showcase. */
+#education-research .site-card p:last-child { margin-bottom: 0; }
+#education-research article.site-card > p.small:first-child { color: var(--bnsh-copper); font-weight: 600; letter-spacing: .035em; }
+#education-research article.site-card h4 { font-size: clamp(1.1rem, 1.8vw, 1.35rem); color: var(--bnsh-platinum); }
+#education-research .site-card a { color: var(--bnsh-copper); text-decoration: underline; text-underline-offset: 3px; }
+#research-timeline .site-card { border-left: 3px solid var(--bnsh-copper) !important; }
+#education-research blockquote { background: var(--bnsh-graphite); border: 1px solid var(--bnsh-border); border-radius: var(--bnsh-radius); padding: clamp(1rem, 3vw, 2rem); height: 100%; }
+#professional-impact .site-card > p.h2 { font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 700; line-height: 1.1; letter-spacing: -.04em; color: var(--bnsh-copper); }
+#professional-impact .site-card h3 { color: var(--bnsh-platinum); }
+#professional-impact .site-card > p:last-child { color: var(--bnsh-titanium); }
