@@ -3341,3 +3341,17 @@ body { background-color: var(--bnsh-obsidian); color: var(--bnsh-platinum); }
     #professional-experience ol.list-unstyled { margin-left: .25rem; }
     #ts-hero h1 { font-size: 2rem; }
 }
+
+/* BNSH Design System 13: accessible contrast, focus and motion safeguards. */
+#ts-content .btn-primary { --bs-btn-color: var(--bnsh-obsidian); --bs-btn-bg: var(--bnsh-copper); --bs-btn-border-color: var(--bnsh-copper); --bs-btn-hover-color: var(--bnsh-obsidian); --bs-btn-hover-bg: #ffb092; --bs-btn-hover-border-color: #ffb092; --bs-btn-active-color: var(--bnsh-obsidian); --bs-btn-active-bg: #ffb092; --bs-btn-active-border-color: #ffb092; }
+#ts-content a:focus-visible, #ts-content button:focus-visible, #ts-footer a:focus-visible { outline: 2px solid var(--bnsh-copper); outline-offset: 4px; }
+#site-navigation button:focus-visible { outline: 2px solid #a43b16; outline-offset: 3px; }
+#ts-content .ts-title:focus-within { animation: none; opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto !important; }
+    #ts-hero, #ts-hero *, #ts-content *, #ts-footer * { animation-duration: .01ms !important; animation-delay: 0ms !important; transition-duration: .01ms !important; transition-delay: 0ms !important; }
+}
+@media (forced-colors: active) {
+    #ts-content .site-card, #my-expertise .ts-item-content { border: 1px solid CanvasText !important; }
+    #project-filters button[aria-pressed="true"] { border: 2px solid Highlight !important; }
+}
