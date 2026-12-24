@@ -3210,17 +3210,13 @@ body { background-color: var(--bnsh-obsidian); color: var(--bnsh-platinum); }
 
 /* BNSH Design System 04: cinematic hero with readable editorial typography. */
 #ts-hero { background-color: #f5f5f7; }
-#ts-hero .ts-background::after {
-    content: ""; position: absolute; inset: 0; pointer-events: none;
-    background: linear-gradient(90deg, rgba(245,245,247,.96) 0%, rgba(245,245,247,.88) 30%, rgba(245,245,247,.70) 55%, rgba(245,245,247,0) 90%);
-}
+/* Hero photograph is displayed without a full-image overlay. */
 #ts-hero h1 { font-size: clamp(2.5rem, 5.5vw, 5rem); line-height: 1.04; font-weight: 700; letter-spacing: -.045em; max-width: 15ch; overflow-wrap: anywhere; color: var(--bnsh-obsidian) !important; }
 #ts-hero h1 + p.h3 { font-size: clamp(1.05rem, 1.65vw, 1.4rem); line-height: 1.55; max-width: 38ch; color: #343842 !important; }
 #ts-hero .ts-social-icons a { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 1px solid #bfc2c9; border-radius: 50%; background: #f5f5f7; color: #171a21; }
 #ts-hero .ts-social-icons a:hover, #ts-hero .ts-social-icons a:focus-visible { color: #a43b16; border-color: #a43b16; }
 #ts-hero .ts-btn-effect .ts-visible, #ts-hero .ts-btn-effect .ts-hidden { border-radius: 50% !important; }
 @media (max-width: 767.98px) {
-    #ts-hero .ts-background::after { background: linear-gradient(90deg, rgba(245,245,247,.92), rgba(245,245,247,.78)); }
     #ts-hero h1 { font-size: clamp(2.15rem, 8vw, 3.5rem); }
 }
 
@@ -3355,3 +3351,6 @@ body { background-color: var(--bnsh-obsidian); color: var(--bnsh-platinum); }
     #ts-content .site-card, #my-expertise .ts-item-content { border: 1px solid CanvasText !important; }
     #project-filters button[aria-pressed="true"] { border: 2px solid Highlight !important; }
 }
+
+/* Preserve original hero photograph; text contrast is localized to glyphs. */
+#ts-hero h1, #ts-hero h1 + p.h3, #ts-hero .ts-bubble-border { text-shadow: 0 0 8px rgba(255,255,255,.9), 0 0 2px #fff; }
