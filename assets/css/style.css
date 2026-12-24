@@ -3088,3 +3088,18 @@ a:hover { text-decoration: none; }
         }
     }
 }
+
+/* Motion & Depth 02: independent foreground layer, preserving navigation. */
+@supports (animation-timeline: scroll()) and (animation-range: 0px 100px) {
+    @media (prefers-reduced-motion: no-preference) and (min-width: 768px) {
+        #ts-hero > .container > .row > .col-md-8 {
+            animation: bnsh-hero-foreground linear both;
+            animation-timeline: scroll(root block);
+            animation-range: 0px 100vh;
+        }
+        @keyframes bnsh-hero-foreground {
+            from { transform: translateY(0); }
+            to { transform: translateY(8vh); }
+        }
+    }
+}
