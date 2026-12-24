@@ -1,0 +1,16 @@
+"use strict";
+(async function () {
+ const grid=document.getElementById("photo-grid"), filters=document.getElementById("photo-filters"), status=document.getElementById("photo-status"), viewer=document.getElementById("photo-viewer"), large=document.getElementById("photo-large");
+ const categories=["Travel","Nature","Architecture","Street","Other"];
+ const validPath=p=>typeof p==="string" && /^images\/[a-zA-Z0-9_-]+\.(webp|jpg|jpeg|png)$/.test(p);
+ const valid=p=>p && validPath(p.src)&&validPath(p.thumb)&&categories.includes(p.category)&&typeof p.alt==="string"&&p.alt.trim()&&typeof p.title==="string"&&p.title.trim()&&Number.isInteger(p.width)&&p.width>0&&Number.isInteger(p.height)&&p.height>0;
+ let photos=[], shown=[], index=0, opener=null;
+ function show(i){index=(i+shown.length)%shown.length;const p=shown[index];large.src=p.src;large.alt=p.alt;document.getElementById("photo-title").textContent=p.title;document.getElementById("photo-details").textContent=[p.category,p.location,p.camera].filter(x=>typeof x==="string"&&x).join(" · ");document.getElementById("photo-prev").disabled=shown.length<2;document.getElementById("photo-next").disabled=shown.length<2;}
+ function render(cat){shown=photos.filter(p=>cat==="All"||p.category===cat);grid.replaceChildren();status.textContent=shown.length+" photograph"+(shown.length===1?"":"s");for(const b of filters.querySelectorAll("button"))b.setAttribute("aria-pressed",String(b.dataset.category===cat));shown.forEach((p,i)=>{const col=document.createElement("div");col.className="col-12 col-sm-6 col-lg-4 mb-4";const b=document.createElement("button");b.type="button";b.className="photo-card site-card";const img=document.createElement("img");img.src=p.thumb;img.alt=p.alt;img.width=p.width;img.height=p.height;img.loading="lazy";img.decoding="async";const title=document.createElement("span");title.textContent=p.title;b.append(img,title);col.append(b);grid.append(col);b.addEventListener("click",()=>{opener=b;show(i);viewer.showModal();});});}
+ document.getElementById("photo-close").addEventListener("click",()=>viewer.close());
+ document.getElementById("photo-prev").addEventListener("click",()=>show(index-1));
+ document.getElementById("photo-next").addEventListener("click",()=>show(index+1));
+ viewer.addEventListener("keydown",e=>{if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();show(index+(e.key==="ArrowLeft"?-1:1));}});
+ viewer.addEventListener("close",()=>{large.removeAttribute("src");if(opener)opener.focus();});
+ try{const response=await fetch("photos.json");if(!response.ok)throw Error("manifest");const data=await response.json();if(!Array.isArray(data)||!data.every(valid))throw Error("invalid manifest");photos=data;if(!photos.length)return;for(const cat of ["All",...categories.filter(c=>photos.some(p=>p.category===c))]){const b=document.createElement("button");b.type="button";b.className="btn btn-outline-light btn-sm m-1";b.dataset.category=cat;b.textContent=cat;b.addEventListener("click",()=>render(cat));filters.append(b);}filters.hidden=false;render("All");}catch(e){status.textContent="The gallery is temporarily unavailable.";}
+})();
