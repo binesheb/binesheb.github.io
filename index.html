@@ -128,6 +128,31 @@
 #site-navigation button:active, #portfolio #project-filters button:active, #form-contact a.btn:active { scale:.98; }
 }
 </style>
+<style>
+/* Cinematic Editorial Motion 2.0 — native progressive enhancement */
+#bnsh-reading-progress { position:fixed; inset:0 0 auto; height:3px; z-index:1100; pointer-events:none; background:var(--bnsh-signature,#f36b21); transform:scaleX(0); transform-origin:left; }
+@media (prefers-reduced-motion:no-preference) {
+@keyframes bnshHeadingReveal { from { clip-path:inset(0 0 100% 0); translate:0 12px; } to { clip-path:inset(0 -10px -10px -10px); translate:0 0; } }
+#ts-hero h1 { animation:bnshHeadingReveal 850ms cubic-bezier(.16,1,.3,1) both; }
+#ts-content .ts-title h2.bnsh-heading-reveal { animation:bnshHeadingReveal 550ms cubic-bezier(.16,1,.3,1) both; }
+#ts-content .ts-title h2.bnsh-heading-reveal::after { animation:bnshUnderline 450ms ease-out both; transform-origin:left; }
+#site-navigation .navbar-nav { position:relative; }
+#site-navigation .bnsh-nav-indicator { position:absolute; bottom:5px; left:0; height:2px; width:var(--indicator-width,0px); transform:translateX(var(--indicator-x,0px)); background:var(--bnsh-signature); border-radius:2px; pointer-events:none; transition:transform 280ms cubic-bezier(.2,.8,.2,1),width 280ms,opacity 180ms; }
+@media(min-width:992px) { #site-navigation .bnsh-indicator-ready .nav-link.active::after { opacity:0; } }
+@media(hover:hover) and (pointer:fine) {
+#my-expertise .ts-item-content { transition:translate 220ms ease,box-shadow 220ms ease,border-color 220ms ease; }
+#my-expertise .ts-item:hover .ts-item-content { translate:0 -3px; box-shadow:0 12px 28px rgba(0,0,0,.09); }
+#form-contact a.btn { transition:translate 180ms ease,background-color 180ms ease; }
+#form-contact a.btn:hover { translate:0 -2px; }
+}
+@media(max-width:991.98px) {
+#ts-hero h1 { animation-duration:450ms; }
+#ts-content .ts-title h2.bnsh-heading-reveal { animation-duration:320ms; }
+#site-navigation .bnsh-nav-indicator { display:none; }
+}
+}
+@media(prefers-reduced-motion:reduce) { #bnsh-reading-progress,.bnsh-nav-indicator { display:none; } }
+</style>
 </head>
 <body data-bs-spy="scroll" data-bs-target="#site-navigation">
 <a href="#ts-content" class="visually-hidden-focusable" style="position:fixed;top:0;left:0;z-index:2000;background:#fff;color:#222;padding:12px;">Skip to main content</a>
@@ -248,6 +273,45 @@ requestAnimationFrame(tick);
 document.querySelectorAll("#professional-impact .site-card > p.h2").forEach(function(el){observer.observe(el);});
 function reset(){if(!media.matches){observer.disconnect();active.forEach(function(item){item.visual.textContent=item.original;});active.clear();if(timeline)timeline.style.removeProperty("--timeline-progress");}}
 if(media.addEventListener)media.addEventListener("change",reset);else if(media.addListener)media.addListener(reset);
+})();
+</script>
+<script>
+(function bnshCinematicMotion(){
+"use strict";
+if(!window.matchMedia) return;
+var motion=matchMedia("(prefers-reduced-motion:no-preference)");
+if(!motion.matches) return;
+var bar=document.createElement("div");bar.id="bnsh-reading-progress";bar.setAttribute("aria-hidden","true");document.body.appendChild(bar);
+var nav=document.querySelector("#site-navigation .navbar-nav");
+var links=nav?Array.from(nav.querySelectorAll(".nav-link[href^='#']")):[];
+var indicator=document.createElement("span");indicator.className="bnsh-nav-indicator";indicator.setAttribute("aria-hidden","true");
+if(nav)nav.appendChild(indicator);
+var sections=Array.from(document.querySelectorAll("#ts-hero,#ts-content > section[id]"));
+var aliases={"my-foundations":"my-expertise","professional-impact":"professional-experience"};
+var frame=0;
+function update(){
+frame=0;if(!motion.matches)return;
+var root=document.documentElement;
+bar.style.transform="scaleX("+Math.max(0,Math.min(1,scrollY/Math.max(1,root.scrollHeight-innerHeight)))+")";
+var current=sections[0];
+sections.forEach(function(s){if(s.getBoundingClientRect().top<=Math.max(100,innerHeight*.28))current=s;});
+if(!current||!nav)return;
+var href="#"+(aliases[current.id]||current.id);
+var active=links.find(function(a){return a.getAttribute("href")===href;});
+links.forEach(function(a){var yes=a===active;a.classList.toggle("active",yes);if(yes)a.setAttribute("aria-current","location");else a.removeAttribute("aria-current");});
+if(active&&innerWidth>=992&&href!=="#form-contact"){
+var a=active.getBoundingClientRect(),n=nav.getBoundingClientRect();
+indicator.style.setProperty("--indicator-x",(a.left-n.left+10)+"px");
+indicator.style.setProperty("--indicator-width",Math.max(0,a.width-20)+"px");
+indicator.style.opacity="1";nav.classList.add("bnsh-indicator-ready");
+}else{indicator.style.opacity="0";nav.classList.remove("bnsh-indicator-ready");}
+}
+function schedule(){if(!frame)frame=requestAnimationFrame(update);}
+addEventListener("scroll",schedule,{passive:true});addEventListener("resize",schedule);schedule();
+if(window.IntersectionObserver){
+var observer=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting&&motion.matches){e.target.classList.add("bnsh-heading-reveal");observer.unobserve(e.target);}});},{threshold:.3});
+document.querySelectorAll("#ts-content .ts-title h2").forEach(function(el){observer.observe(el);});
+}
 })();
 </script>
 </body></html>
