@@ -153,6 +153,29 @@
 }
 @media(prefers-reduced-motion:reduce) { #bnsh-reading-progress,.bnsh-nav-indicator { display:none; } }
 </style>
+<style>
+/* Expertise icon choreography: one-shot, semantic, no layout changes. */
+@media(prefers-reduced-motion:no-preference){
+#my-expertise .icon svg * { transform-box:fill-box; transform-origin:center; }
+@keyframes bnshCode { 0%,100%{opacity:1;transform:translateY(0)} 35%{opacity:.45;transform:translateY(-2px)} 65%{opacity:1;transform:translateY(1px)} }
+@keyframes bnshChip { 0%,100%{transform:scale(1)} 45%{transform:scale(1.16)} }
+@keyframes bnshSignal { 0%,100%{opacity:1} 45%{opacity:.3} }
+@keyframes bnshPen { 0%,100%{transform:translate(0,0)} 50%{transform:translate(3px,-3px)} }
+@keyframes bnshLens { 0%,100%{transform:scale(1)} 45%{transform:scale(.78)} 70%{transform:scale(1.08)} }
+@keyframes bnshClap { 0%,100%{transform:rotate(0)} 40%{transform:rotate(-8deg)} }
+#my-expertise .row > div:nth-child(1) .bnsh-icon-play svg path { animation:bnshCode 650ms ease-in-out; }
+#my-expertise .row > div:nth-child(2) .bnsh-icon-play svg rect:nth-child(2) { animation:bnshChip 650ms ease-in-out; }
+#my-expertise .row > div:nth-child(2) .bnsh-icon-play svg path { animation:bnshSignal 650ms ease-in-out; }
+#my-expertise .row > div:nth-child(3) .bnsh-icon-play svg rect { animation:bnshSignal 600ms ease-in-out; }
+#my-expertise .row > div:nth-child(3) .bnsh-icon-play svg rect:nth-child(2) { animation-delay:100ms; }
+#my-expertise .row > div:nth-child(3) .bnsh-icon-play svg rect:nth-child(3) { animation-delay:180ms; }
+#my-expertise .row > div:nth-child(4) .bnsh-icon-play svg path { animation:bnshPen 650ms ease-in-out; }
+#my-expertise .row > div:nth-child(5) .bnsh-icon-play svg circle:nth-child(2) { animation:bnshLens 650ms ease-in-out; }
+#my-expertise .row > div:nth-child(6) .bnsh-icon-play svg path:nth-child(2) { transform-origin:left bottom; animation:bnshClap 650ms ease-in-out; }
+#my-expertise .row > div:nth-child(6) .bnsh-icon-play svg path:nth-child(3) { animation:bnshSignal 650ms ease-in-out; }
+@media(max-width:991.98px){#my-expertise .bnsh-icon-play svg * { animation-duration:420ms !important; animation-delay:0ms !important; }}
+}
+</style>
 </head>
 <body data-bs-spy="scroll" data-bs-target="#site-navigation">
 <a href="#ts-content" class="visually-hidden-focusable" style="position:fixed;top:0;left:0;z-index:2000;background:#fff;color:#222;padding:12px;">Skip to main content</a>
@@ -312,6 +335,28 @@ if(window.IntersectionObserver){
 var observer=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting&&motion.matches){e.target.classList.add("bnsh-heading-reveal");observer.unobserve(e.target);}});},{threshold:.3});
 document.querySelectorAll("#ts-content .ts-title h2").forEach(function(el){observer.observe(el);});
 }
+})();
+</script>
+<script>
+(function bnshExpertiseMotion(){
+"use strict";
+if(!window.matchMedia)return;
+var media=matchMedia("(prefers-reduced-motion:no-preference)");
+var cards=document.querySelectorAll("#my-expertise .ts-item");
+var timers=new WeakMap();
+function play(card){
+if(!media.matches||card.classList.contains("bnsh-icon-play"))return;
+card.classList.add("bnsh-icon-play");
+timers.set(card,setTimeout(function(){card.classList.remove("bnsh-icon-play");timers.delete(card);},900));
+}
+var observer=window.IntersectionObserver?new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting&&media.matches){play(e.target);observer.unobserve(e.target);}});},{threshold:.35}):null;
+cards.forEach(function(card){
+if(observer)observer.observe(card);
+card.addEventListener("pointerenter",function(e){if(e.pointerType==="mouse")play(card);});
+card.addEventListener("pointerup",function(e){if(e.pointerType==="touch"||e.pointerType==="pen")play(card);},{passive:true});
+});
+function reset(){if(!media.matches)cards.forEach(function(card){clearTimeout(timers.get(card));card.classList.remove("bnsh-icon-play");});}
+if(media.addEventListener)media.addEventListener("change",reset);else if(media.addListener)media.addListener(reset);
 })();
 </script>
 </body></html>
